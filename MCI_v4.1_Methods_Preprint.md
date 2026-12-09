@@ -1,9 +1,10 @@
 # Beyond Military WAR: Design and Three-Lab Blind Inter-Rater Validation of the Military Commander Index (MCI-v4.1)
 
 **Author:** Still (`stillaliveggwt-bot`)  
-**Type:** Working Paper / Methods Preprint (v4.1.0)  
+**Type:** Working Paper / Methods Preprint (v4.1.1)  
 **Date:** December 2026  
-**Repository:** `https://github.com/stillaliveggwt-bot/mci-military-commander-index`  
+**DOI (Zenodo):** https://doi.org/10.5281/zenodo.25023731 (Version v4.1.1: https://doi.org/10.5281/zenodo.25023732)  
+**Repository:** https://github.com/stillaliveggwt-bot/mci-military-commander-index  
 **Code, Raw Data, Prompts & Pre-Registration:** Included in repository (`reproduce_all.py`, `data/`, `prompts/`, `preregistration/`)
 
 ---

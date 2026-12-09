@@ -1,5 +1,6 @@
 # Military Commander Index (MCI-v4.1) — Methods Preprint & Reproducible Validation Package
 
+[![DOI](https://zenodo.org/badge/github/1490416156.svg)](https://doi.org/10.5281/zenodo.25023731)
 [![Reproducibility](https://img.shields.io/badge/Python-3.9%2B%20Stdlib%20Only-blue)](reproduce_all.py)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green)](LICENSE)
 
@@ -67,4 +68,17 @@ This single script recomputes all tables, exact analytical 95% ICC confidence in
 
 ## Suggested Citation
 
-> Still. (2026). *Beyond Military WAR: Design and Three-Lab Blind Inter-Rater Validation of the Military Commander Index (MCI-v4.1)*. Methods Preprint (v4.1.0). GitHub: `https://github.com/stillaliveggwt-bot/mci-military-commander-index`.
+> Still. (2026). *Beyond Military WAR: Design and Three-Lab Blind Inter-Rater Validation of the Military Commander Index (MCI-v4.1)* (Version v4.1.1). Zenodo. https://doi.org/10.5281/zenodo.25023731 *(Version-specific DOI: https://doi.org/10.5281/zenodo.25023732)*
+
+```bibtex
+@misc{still2026mci,
+  author       = {Still},
+  title        = {{Beyond Military WAR: Design and Three-Lab Blind Inter-Rater Validation of the Military Commander Index (MCI-v4.1)}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v4.1.1},
+  doi          = {10.5281/zenodo.25023731},
+  url          = {https://doi.org/10.5281/zenodo.25023731}
+}
+```
