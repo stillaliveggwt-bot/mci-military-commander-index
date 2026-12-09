@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="517" viewBox="0 0 900 517">
+<style>
+  text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1F2937; }
+  .title { font-size: 18px; font-weight: 700; }
+  .subtitle { font-size: 12px; fill: #6B7280; }
+  .axis-label { font-size: 11px; fill: #4B5563; font-weight: 600; }
+  .tick { font-size: 10.5px; fill: #6B7280; }
+  .row-label { font-size: 12px; font-weight: 600; fill: #111827; }
+  .small { font-size: 10px; fill: #4B5563; }
+  .badge { font-size: 10px; font-weight: 700; }
+</style>
+<rect width="900" height="517" fill="#FFFFFF" rx="8"/>
+<text x="28" y="34" class="title">Figure 2: Phase 2 Pre-Registered Validation (4 Synthetic vs. 4 Real Commanders, MCI-v4.1)</text>
+<text x="28" y="54" class="subtitle">Observed Performance | All-8 ICC(2,1) = 0.980 (MAE 2.23) | Synth MAE = 0.75 vs. Real MAE = 3.70</text>
+<circle cx="34" cy="74" r="5" fill="#2563EB"/>
+<text x="44" y="78" class="small">Gemini 4 Neon (xHigh)</text>
+<circle cx="209" cy="74" r="5" fill="#D97706"/>
+<text x="219" y="78" class="small">Claude Fable 5.2 (Max)</text>
+<circle cx="384" cy="74" r="5" fill="#059669"/>
+<text x="394" y="78" class="small">GPT-6.2 Astra (xHigh)</text>
+<polygon points="559,68 565,74 559,80 553,74" fill="#111827"/>
+<text x="571" y="78" class="small">Score-Wise Mean</text>
+<line x1="235.0" y1="106" x2="235.0" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="235.0" y="489" text-anchor="middle" class="tick">35</text>
+<line x1="315.8" y1="106" x2="315.8" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="315.8" y="489" text-anchor="middle" class="tick">45</text>
+<line x1="396.5" y1="106" x2="396.5" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="396.5" y="489" text-anchor="middle" class="tick">55</text>
+<line x1="477.3" y1="106" x2="477.3" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="477.3" y="489" text-anchor="middle" class="tick">65</text>
+<line x1="558.1" y1="106" x2="558.1" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="558.1" y="489" text-anchor="middle" class="tick">75</text>
+<line x1="638.8" y1="106" x2="638.8" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="638.8" y="489" text-anchor="middle" class="tick">85</text>
+<line x1="719.6" y1="106" x2="719.6" y2="471" stroke="#E5E7EB" stroke-width="1"/>
+<text x="719.6" y="489" text-anchor="middle" class="tick">95</text>
+<text x="356.2" y="101" text-anchor="middle" class="small" fill="#6B7280">Baseline (50)</text>
+<text x="795" y="101" text-anchor="middle" class="axis-label">Mean</text>
+<text x="855" y="101" text-anchor="middle" class="axis-label">Spread</text>
+<rect x="20" y="112" width="860" height="38" fill="#F9FAFB" rx="4"/>
+<text x="221" y="134" text-anchor="end" class="row-label">Michiel de Ruyter</text>
+<rect x="24" y="121" width="42" height="16" rx="3" fill="#FEF3C7"/>
+<text x="45" y="133" text-anchor="middle" class="badge" fill="#B45309">REAL</text>
+<line x1="688.4" y1="130" x2="705.6" y2="130" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="701.8" cy="130.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="688.4" cy="130.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="705.6" cy="130.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="698.6,124.5 704.1,130 698.6,135.5 693.1,130" fill="#111827" opacity="0.85"/>
+<text x="795" y="134" text-anchor="middle" class="row-label">92.4</text>
+<text x="855" y="134" text-anchor="middle" class="badge" fill="#059669">2.1</text>
+<text x="221" y="178" text-anchor="end" class="row-label">[S1] General Kaelen</text>
+<rect x="24" y="165" width="42" height="16" rx="3" fill="#DBEAFE"/>
+<text x="45" y="177" text-anchor="middle" class="badge" fill="#1D4ED8">SYNTH</text>
+<line x1="647.5" y1="174" x2="658.8" y2="174" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="658.8" cy="174.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="647.5" cy="174.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="657.5" cy="174.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="654.6,168.5 660.1,174 654.6,179.5 649.1,174" fill="#111827" opacity="0.85"/>
+<text x="795" y="178" text-anchor="middle" class="row-label">87.0</text>
+<text x="855" y="178" text-anchor="middle" class="badge" fill="#059669">1.4</text>
+<rect x="20" y="200" width="860" height="38" fill="#F9FAFB" rx="4"/>
+<text x="221" y="222" text-anchor="end" class="row-label">[S4] Admiral Talis</text>
+<rect x="24" y="209" width="42" height="16" rx="3" fill="#DBEAFE"/>
+<text x="45" y="221" text-anchor="middle" class="badge" fill="#1D4ED8">SYNTH</text>
+<line x1="559.8" y1="218" x2="571.3" y2="218" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="571.3" cy="218.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="566.3" cy="218.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="559.8" cy="218.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="565.8,212.5 571.3,218 565.8,223.5 560.3,218" fill="#111827" opacity="0.85"/>
+<text x="795" y="222" text-anchor="middle" class="row-label">76.0</text>
+<text x="855" y="222" text-anchor="middle" class="badge" fill="#059669">1.4</text>
+<text x="221" y="266" text-anchor="end" class="row-label">Archduke Charles of Austria</text>
+<rect x="24" y="253" width="42" height="16" rx="3" fill="#FEF3C7"/>
+<text x="45" y="265" text-anchor="middle" class="badge" fill="#B45309">REAL</text>
+<line x1="520.4" y1="262" x2="559.9" y2="262" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="542.3" cy="262.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="520.4" cy="262.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="559.9" cy="262.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="540.8,256.5 546.3,262 540.8,267.5 535.3,262" fill="#111827" opacity="0.85"/>
+<text x="795" y="266" text-anchor="middle" class="row-label">72.9</text>
+<text x="855" y="266" text-anchor="middle" class="badge" fill="#374151">4.9</text>
+<rect x="20" y="288" width="860" height="38" fill="#F9FAFB" rx="4"/>
+<text x="221" y="310" text-anchor="end" class="row-label">Andre Massena</text>
+<rect x="24" y="297" width="42" height="16" rx="3" fill="#FEF3C7"/>
+<text x="45" y="309" text-anchor="middle" class="badge" fill="#B45309">REAL</text>
+<line x1="478.6" y1="306" x2="494.4" y2="306" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="478.6" cy="306.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="494.4" cy="306.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="487.9" cy="306.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="487.0,300.5 492.5,306 487.0,311.5 481.5,306" fill="#111827" opacity="0.85"/>
+<text x="795" y="310" text-anchor="middle" class="row-label">66.2</text>
+<text x="855" y="310" text-anchor="middle" class="badge" fill="#059669">2.0</text>
+<text x="221" y="354" text-anchor="end" class="row-label">George B. McClellan</text>
+<rect x="24" y="341" width="42" height="16" rx="3" fill="#FEF3C7"/>
+<text x="45" y="353" text-anchor="middle" class="badge" fill="#B45309">REAL</text>
+<line x1="311.9" y1="350" x2="418.8" y2="350" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="311.9" cy="350.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="355.7" cy="350.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="418.8" cy="350.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="362.1,344.5 367.6,350 362.1,355.5 356.6,350" fill="#111827" opacity="0.85"/>
+<text x="795" y="354" text-anchor="middle" class="row-label">50.7</text>
+<text x="855" y="354" text-anchor="middle" class="badge" fill="#DC2626">13.2</text>
+<rect x="20" y="376" width="860" height="38" fill="#F9FAFB" rx="4"/>
+<text x="221" y="398" text-anchor="end" class="row-label">[S3] Marshal Doric</text>
+<rect x="24" y="385" width="42" height="16" rx="3" fill="#DBEAFE"/>
+<text x="45" y="397" text-anchor="middle" class="badge" fill="#1D4ED8">SYNTH</text>
+<line x1="356.2" y1="394" x2="356.2" y2="394" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="356.2" cy="390.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="356.2" cy="394.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="356.2" cy="398.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="356.2,388.5 361.7,394 356.2,399.5 350.7,394" fill="#111827" opacity="0.85"/>
+<text x="795" y="398" text-anchor="middle" class="row-label">50.0</text>
+<text x="855" y="398" text-anchor="middle" class="badge" fill="#059669">0.0</text>
+<text x="221" y="442" text-anchor="end" class="row-label">[S2] General Varen</text>
+<rect x="24" y="429" width="42" height="16" rx="3" fill="#DBEAFE"/>
+<text x="45" y="441" text-anchor="middle" class="badge" fill="#1D4ED8">SYNTH</text>
+<line x1="282.1" y1="438" x2="295.6" y2="438" stroke="#9CA3AF" stroke-width="2.5"/>
+<circle cx="282.3" cy="438.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="282.1" cy="438.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="295.6" cy="438.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="286.7,432.5 292.2,438 286.7,443.5 281.2,438" fill="#111827" opacity="0.85"/>
+<text x="795" y="442" text-anchor="middle" class="row-label">41.4</text>
+<text x="855" y="442" text-anchor="middle" class="badge" fill="#059669">1.7</text>
+<text x="497.5" y="507" text-anchor="middle" class="axis-label">MCI-v4.1 Observed Performance Score (0–100 Scale)</text>
+</svg>

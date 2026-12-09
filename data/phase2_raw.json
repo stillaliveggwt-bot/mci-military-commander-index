@@ -1,0 +1,61 @@
+{
+  "phase": "Phase 2 — Pre-Registered Out-of-Sample & Synthetic Validation (8 Cases)",
+  "rubric_version": "MCI-v4.1",
+  "protocol": "Pre-registered H1-H5 prior to scoring; fresh-chat per model, blinded to other raters' scores; upgraded x1b/x6a behavioral anchors and Anti-Spillover rule",
+  "models": {
+    "neon": "Gemini 4 Neon (Extra High)",
+    "fable": "Claude Fable 5.2 (Extra High / Max)",
+    "astra": "GPT-6.2 Astra (Extra High)"
+  },
+  "fields": ["x1a", "x1b", "x2", "x3", "x4", "x5", "x6a", "x6b", "F", "H_qual", "H_res", "C_era", "N"],
+  "commanders": [
+    {
+      "name": "[S1] General Kaelen", "domain": "Land", "case_type": "Synthetic", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [8.5, 8.5, 8.5, 9.0, 8.5, 8.0, 8.5, 8.0,  0.5,  0.0,  1.2,  0.8,  6],
+      "fable": [9.0, 8.5, 8.5, 9.0, 8.0, 7.5, 8.0, 7.5,  0.5,  0.0,  1.2,  1.0,  6],
+      "astra": [9.0, 8.7, 8.8, 9.3, 8.5, 7.2, 8.2, 8.0,  0.0,  0.0,  1.5,  1.0,  6]
+    },
+    {
+      "name": "[S2] General Varen", "domain": "Land", "case_type": "Synthetic", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [8.5, 3.0, 4.0, 2.0, 8.5, 5.0, 3.0, 3.0,  0.5,  0.0,  1.2,  1.0,  7],
+      "fable": [9.0, 3.0, 4.0, 2.0, 8.0, 4.5, 3.0, 3.5,  0.5,  0.0,  1.2,  1.5,  7],
+      "astra": [9.0, 3.5, 4.0, 2.0, 8.5, 6.0, 3.0, 3.0,  0.0,  0.0,  1.5,  1.5,  7]
+    },
+    {
+      "name": "[S3] Marshal Doric", "domain": "Land", "case_type": "Synthetic", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0,  0.0,  0.0,  0.0,  0.0,  4],
+      "fable": [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0,  0.0,  0.0,  0.0,  0.0,  4],
+      "astra": [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0,  0.0,  0.0,  0.0,  0.0,  4]
+    },
+    {
+      "name": "[S4] Admiral Talis", "domain": "Naval", "case_type": "Synthetic", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [8.0, 7.5, 8.0, 8.5, 6.5, 6.5, 7.5, 8.0,  0.5, -1.5,  1.5, -0.5,  2],
+      "fable": [8.5, 7.5, 8.0, 8.5, 6.5, 6.0, 7.0, 8.0,  0.5, -1.5,  1.6, -0.5,  2],
+      "astra": [8.8, 6.8, 8.0, 9.0, 6.5, 5.0, 7.0, 8.0,  0.5, -1.5,  2.0,  0.0,  2]
+    },
+    {
+      "name": "Michiel de Ruyter", "domain": "Naval", "case_type": "Real", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [9.3, 9.0, 8.8, 8.8, 8.5, 8.5, 9.0, 8.5,  1.2,  0.5,  1.0,  1.5, 11],
+      "fable": [9.5, 9.0, 8.5, 8.5, 8.0, 8.5, 9.0, 8.0,  1.5,  0.5,  0.8,  1.5, 10],
+      "astra": [9.4, 8.2, 8.8, 9.0, 8.5, 8.6, 9.0, 8.0,  1.5,  0.5,  1.2,  1.8, 17]
+    },
+    {
+      "name": "Archduke Charles of Austria", "domain": "Land", "case_type": "Real", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [7.5, 7.5, 7.5, 5.5, 8.0, 6.5, 7.5, 5.5,  1.8,  0.8,  0.8,  1.2,  5],
+      "fable": [7.5, 6.5, 7.0, 5.0, 8.0, 6.5, 7.0, 6.5,  1.8,  1.0,  0.8,  1.5,  5],
+      "astra": [8.3, 6.5, 7.7, 5.5, 8.5, 7.3, 7.2, 6.8,  1.6,  0.6,  0.7,  1.3,  7]
+    },
+    {
+      "name": "Andre Massena", "domain": "Land", "case_type": "Real", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [8.3, 5.5, 6.5, 7.0, 6.0, 4.5, 8.0, 5.0,  1.5, -0.5,  0.0,  0.8,  6],
+      "fable": [8.5, 5.5, 6.5, 6.5, 5.5, 5.5, 8.5, 6.0,  1.5,  0.0,  0.7,  1.0,  6],
+      "astra": [8.8, 5.0, 7.0, 5.5, 7.2, 5.8, 8.2, 5.0,  1.2, -0.5,  0.0,  1.2,  7]
+    },
+    {
+      "name": "George B. McClellan", "domain": "Land", "case_type": "Real", "ev": {"neon": "A", "fable": "A", "astra": "A"},
+      "neon":  [3.5, 4.0, 4.5, 4.0, 5.0, 7.5, 4.5, 2.0,  1.2,  0.0, -1.5,  0.5,  3],
+      "fable": [4.5, 5.0, 4.5, 4.0, 7.5, 7.0, 4.5, 2.5,  1.5, -0.5, -1.5,  1.5,  3],
+      "astra": [4.8, 5.0, 5.8, 4.5, 7.5, 8.5, 6.5, 3.5,  1.3,  0.0, -2.0,  0.8,  3]
+    }
+  ]
+}
