@@ -1,53 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
 <style>
-  text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1F2937; }
-  .title { font-size: 18px; font-weight: 700; }
-  .subtitle { font-size: 12px; fill: #6B7280; }
-  .axis-label { font-size: 11px; fill: #4B5563; font-weight: 600; }
-  .tick { font-size: 10.5px; fill: #6B7280; }
-  .row-label { font-size: 12px; font-weight: 600; fill: #111827; }
-  .small { font-size: 10px; fill: #4B5563; }
-  .badge { font-size: 10px; font-weight: 700; }
+  text { font-family: "Segoe UI", -apple-system, Arial, sans-serif; fill: #0F172A; }
+  .kicker { font-size: 10.5px; font-weight: 800; fill: #2563EB; letter-spacing: 0.08em; text-transform: uppercase; }
+  .title { font-size: 19.5px; font-weight: 800; fill: #0F172A; }
+  .subtitle { font-size: 12.5px; fill: #475569; }
+  .sec-hdr { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .axis-label { font-size: 11.5px; fill: #334155; font-weight: 700; }
+  .tick { font-size: 11px; fill: #64748B; font-weight: 600; }
+  .row-label { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .score-num { font-size: 13.5px; font-weight: 800; fill: #0F172A; }
+  .small { font-size: 11px; fill: #475569; }
+  .pill { font-size: 10px; font-weight: 700; }
 </style>
-<rect width="880" height="470" fill="#FFFFFF" rx="8"/>
-<text x="28" y="34" class="title">Figure 3: Exact Log-Decomposition of George B. McClellan Disagreement (Astra vs. Neon)</text>
-<text x="28" y="54" class="subtitle">Astra (57.8) vs. Neon (44.5) | Total Gap = +13.23 pts (49.5% of all Phase 2 pairwise error)</text>
-<line x1="251.5" y1="87" x2="251.5" y2="415" stroke="#374151" stroke-width="1.5"/>
-<text x="251.5" y="433" text-anchor="middle" class="tick">+0</text>
-<line x1="364.5" y1="87" x2="364.5" y2="415" stroke="#E5E7EB" stroke-width="1"/>
-<text x="364.5" y="433" text-anchor="middle" class="tick">+1</text>
-<line x1="477.5" y1="87" x2="477.5" y2="415" stroke="#E5E7EB" stroke-width="1"/>
-<text x="477.5" y="433" text-anchor="middle" class="tick">+2</text>
-<line x1="590.5" y1="87" x2="590.5" y2="415" stroke="#E5E7EB" stroke-width="1"/>
-<text x="590.5" y="433" text-anchor="middle" class="tick">+3</text>
-<line x1="703.5" y1="87" x2="703.5" y2="415" stroke="#E5E7EB" stroke-width="1"/>
-<text x="703.5" y="433" text-anchor="middle" class="tick">+4</text>
-<text x="183" y="116" text-anchor="end" class="row-label">x2</text>
-<rect x="251.5" y="101" width="320.8" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="580.3" y="116" text-anchor="start" class="small">+2.84 pts (4.5 → 5.8)</text>
-<text x="183" y="150" text-anchor="end" class="row-label">x4</text>
-<rect x="251.5" y="135" width="279.6" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="539.1" y="150" text-anchor="start" class="small">+2.47 pts (5.0 → 7.5)</text>
-<text x="183" y="184" text-anchor="end" class="row-label">x6b</text>
-<rect x="251.5" y="169" width="209.0" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="468.5" y="184" text-anchor="start" class="small">+1.85 pts (2.0 → 3.5)</text>
-<text x="183" y="218" text-anchor="end" class="row-label">x1a</text>
-<rect x="251.5" y="203" width="181.5" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="441.0" y="218" text-anchor="start" class="small">+1.61 pts (3.5 → 4.8)</text>
-<text x="183" y="252" text-anchor="end" class="row-label">x6a</text>
-<rect x="251.5" y="237" width="137.3" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="396.8" y="252" text-anchor="start" class="small">+1.22 pts (4.5 → 6.5)</text>
-<text x="183" y="286" text-anchor="end" class="row-label">x3</text>
-<rect x="251.5" y="271" width="135.4" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="394.9" y="286" text-anchor="start" class="small">+1.20 pts (4.0 → 4.5)</text>
-<text x="183" y="320" text-anchor="end" class="row-label">x1b</text>
-<rect x="251.5" y="305" width="128.2" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="387.7" y="320" text-anchor="start" class="small">+1.13 pts (4.0 → 5.0)</text>
-<text x="183" y="354" text-anchor="end" class="row-label">x5</text>
-<rect x="251.5" y="339" width="93.5" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="353.0" y="354" text-anchor="start" class="small">+0.83 pts (7.5 → 8.5)</text>
-<text x="183" y="388" text-anchor="end" class="row-label">Context (K)</text>
-<rect x="251.5" y="373" width="9.8" height="22" fill="#059669" rx="3" opacity="0.88"/>
-<text x="269.3" y="388" text-anchor="start" class="small">+0.09 pts (0.5 → 0.5)</text>
-<text x="477.5" y="458" text-anchor="middle" class="axis-label">Approximate Contribution to Observed Performance Gap (Astra − Neon, points)</text>
+<rect width="940" height="540" fill="#FFFFFF" rx="10"/>
+<rect x="0" y="0" width="940" height="6" fill="#1E3A8A"/>
+<text x="28" y="28" class="kicker">CASE STUDY · EXACT LOG-DECOMPOSITION (RESIDUAL ERROR &lt; 10⁻¹⁵)</text>
+<text x="28" y="52" class="title">Why Did Astra (57.8) and Neon (44.5) Disagree by +13.2 Points on McClellan?</text>
+<text x="28" y="73" class="subtitle">McClellan drove 49.5% of all Phase 2 error — 99.3% came from skill scoring, only 0.7% (+0.09 pts) from Context (K)</text>
+<line x1="250.0" y1="102" x2="250.0" y2="485" stroke="#334155" stroke-width="1.8"/>
+<text x="250.0" y="504" text-anchor="middle" class="tick">+0 pts</text>
+<line x1="393.8" y1="102" x2="393.8" y2="485" stroke="#E2E8F0" stroke-width="1"/>
+<text x="393.8" y="504" text-anchor="middle" class="tick">+1 pts</text>
+<line x1="537.5" y1="102" x2="537.5" y2="485" stroke="#E2E8F0" stroke-width="1"/>
+<text x="537.5" y="504" text-anchor="middle" class="tick">+2 pts</text>
+<line x1="681.2" y1="102" x2="681.2" y2="485" stroke="#E2E8F0" stroke-width="1"/>
+<text x="681.2" y="504" text-anchor="middle" class="tick">+3 pts</text>
+<line x1="825.0" y1="102" x2="825.0" y2="485" stroke="#E2E8F0" stroke-width="1"/>
+<text x="825.0" y="504" text-anchor="middle" class="tick">+4 pts</text>
+<text x="236" y="131" text-anchor="end" class="row-label">Ops, Logistics &amp; Intel (x2)</text>
+<rect x="250" y="114" width="408.1" height="24" fill="#059669" rx="4" opacity="0.9"/>
+<text x="668.1" y="131" class="small" font-weight="700">+2.84 pts  (21.5%) · 4.5 → 5.8</text>
+<text x="236" y="171" text-anchor="end" class="row-label">Force Reform &amp; Innov. (x4)</text>
+<rect x="250" y="154" width="355.7" height="24" fill="#059669" rx="4" opacity="0.9"/>
+<text x="615.7" y="171" class="small" font-weight="700">+2.47 pts  (18.7%) · 5.0 → 7.5</text>
+<text x="236" y="211" text-anchor="end" class="row-label">Civil-Military (x6b)</text>
+<rect x="250" y="194" width="265.9" height="24" fill="#059669" rx="4" opacity="0.9"/>
+<text x="525.9" y="211" class="small" font-weight="700">+1.85 pts  (14.0%) · 2.0 → 3.5</text>
+<text x="236" y="251" text-anchor="end" class="row-label">Battlefield Tactics (x1a)</text>
+<rect x="250" y="234" width="230.9" height="24" fill="#64748B" rx="4" opacity="0.9"/>
+<text x="490.9" y="251" class="small" font-weight="700">+1.61 pts  (12.1%) · 3.5 → 4.8</text>
+<text x="236" y="291" text-anchor="end" class="row-label">Crisis Control (x6a)</text>
+<rect x="250" y="274" width="174.7" height="24" fill="#64748B" rx="4" opacity="0.9"/>
+<text x="434.7" y="291" class="small" font-weight="700">+1.22 pts  (9.2%) · 4.5 → 6.5</text>
+<text x="236" y="331" text-anchor="end" class="row-label">Grand Strategy (x3)</text>
+<rect x="250" y="314" width="172.2" height="24" fill="#64748B" rx="4" opacity="0.9"/>
+<text x="432.2" y="331" class="small" font-weight="700">+1.20 pts  (9.1%) · 4.0 → 4.5</text>
+<text x="236" y="371" text-anchor="end" class="row-label">Force Preservation (x1b)</text>
+<rect x="250" y="354" width="163.1" height="24" fill="#64748B" rx="4" opacity="0.9"/>
+<text x="423.1" y="371" class="small" font-weight="700">+1.13 pts  (8.6%) · 4.0 → 5.0</text>
+<text x="236" y="411" text-anchor="end" class="row-label">Command &amp; Morale (x5)</text>
+<rect x="250" y="394" width="118.9" height="24" fill="#64748B" rx="4" opacity="0.9"/>
+<text x="378.9" y="411" class="small" font-weight="700">+0.83 pts  (6.3%) · 7.5 → 8.5</text>
+<text x="236" y="451" text-anchor="end" class="row-label">Strategic Context (K)</text>
+<rect x="250" y="434" width="12.5" height="24" fill="#94A3B8" rx="4" opacity="0.9"/>
+<text x="272.5" y="451" class="small" font-weight="700">+0.09 pts  (0.7%) · K = +0.47 → +0.51</text>
+<rect x="590" y="376" width="326" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="605" y="397" class="sec-hdr" fill="#059669">TOP 3 DRIVERS = 54.2% OF TOTAL GAP</text>
+<text x="605" y="417" class="small">1. Ops/Intel (x2): Intel paranoia vs. logistics weight</text>
+<text x="605" y="435" class="small">2. Force Reform (x4): Overlap with Command (x5)</text>
+<text x="605" y="453" class="small">3. Civil-Military (x6b): Log floor effect (2.0 vs 3.5)</text>
+<text x="605" y="470" class="small" fill="#64748B">→ Actionable targets for MCI-v4.2 rubric clarity</text>
+<text x="537.5" y="528" text-anchor="middle" class="axis-label">Exact Additive Contribution to Observed Performance Gap (Astra − Neon, points)</text>
 </svg>

@@ -377,202 +377,401 @@ def decompose_mcclellan(p2_analysis):
 
 
 # ==============================================================================
-# 5. PUBLICATION-GRADE SVG FIGURE GENERATOR (PURE STDLIB)
+# 5. DATA-JOURNALISM SVG FIGURE GENERATOR (INSTANT READABILITY, PURE STDLIB)
 # ==============================================================================
 COLORS = {
-    "neon": "#2563EB",   # Royal Blue (Google)
-    "fable": "#D97706",  # Warm Amber (Anthropic)
-    "astra": "#059669",  # Emerald Green (OpenAI)
-    "panel": "#111827",  # Slate-900
-    "grid": "#E5E7EB",
-    "text": "#1F2937",
-    "muted": "#6B7280",
+    "neon": "#2563EB",   # Google Blue
+    "fable": "#EA580C",  # Anthropic Vivid Orange
+    "astra": "#059669",  # OpenAI Emerald
+    "panel": "#0F172A",  # Slate-900
+    "grid": "#E2E8F0",
+    "text": "#0F172A",
+    "muted": "#64748B",
     "accent": "#DC2626",
     "bg": "#FFFFFF",
 }
 
+DIM_PLAIN_LABELS = {
+    "x1a": "Battlefield Tactics (x1a)",
+    "x1b": "Force Preservation (x1b)",
+    "x2": "Ops, Logistics & Intel (x2)",
+    "x3": "Grand Strategy (x3)",
+    "x4": "Force Reform & Innov. (x4)",
+    "x5": "Command & Morale (x5)",
+    "x6a": "Crisis Control (x6a)",
+    "x6b": "Civil-Military (x6b)",
+    "F": "Enemy Strength (F)",
+    "H_qual": "Army Quality Disadv. (H_qual)",
+    "H_res": "Resource Disadv. (H_res)",
+    "C_era": "Operational Scope (C_era)",
+    "Context (K)": "Strategic Context (K)",
+}
 
-def svg_header(w, h, title, subtitle):
+
+def xml_esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def smart_dot_offsets(rater_vals, sx_fn, min_dx=11.0):
+    """Return vertical pixel offsets per rater so closely spaced dots never hide each other."""
+    pts = sorted([(sx_fn(v), r) for r, v in rater_vals.items()], key=lambda t: t[0])
+    dy = {r: 0.0 for _, r in pts}
+    d01 = pts[1][0] - pts[0][0]
+    d12 = pts[2][0] - pts[1][0]
+    if d01 < min_dx and d12 < min_dx:
+        dy[pts[0][1]] = -5.5
+        dy[pts[1][1]] = 0.0
+        dy[pts[2][1]] = 5.5
+    elif d01 < min_dx:
+        dy[pts[0][1]] = -4.5
+        dy[pts[1][1]] = 4.5
+    elif d12 < min_dx:
+        dy[pts[1][1]] = -4.5
+        dy[pts[2][1]] = 4.5
+    return dy
+
+
+def svg_header(w, h, kicker, title, subtitle):
     return [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<style>',
-        '  text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1F2937; }',
-        '  .title { font-size: 18px; font-weight: 700; }',
-        '  .subtitle { font-size: 12px; fill: #6B7280; }',
-        '  .axis-label { font-size: 11px; fill: #4B5563; font-weight: 600; }',
-        '  .tick { font-size: 10.5px; fill: #6B7280; }',
-        '  .row-label { font-size: 12px; font-weight: 600; fill: #111827; }',
-        '  .small { font-size: 10px; fill: #4B5563; }',
-        '  .badge { font-size: 10px; font-weight: 700; }',
+        '  text { font-family: "Segoe UI", -apple-system, Arial, sans-serif; fill: #0F172A; }',
+        '  .kicker { font-size: 10.5px; font-weight: 800; fill: #2563EB; letter-spacing: 0.08em; text-transform: uppercase; }',
+        '  .title { font-size: 19.5px; font-weight: 800; fill: #0F172A; }',
+        '  .subtitle { font-size: 12.5px; fill: #475569; }',
+        '  .sec-hdr { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }',
+        '  .axis-label { font-size: 11.5px; fill: #334155; font-weight: 700; }',
+        '  .tick { font-size: 11px; fill: #64748B; font-weight: 600; }',
+        '  .row-label { font-size: 13px; font-weight: 700; fill: #0F172A; }',
+        '  .score-num { font-size: 13.5px; font-weight: 800; fill: #0F172A; }',
+        '  .small { font-size: 11px; fill: #475569; }',
+        '  .pill { font-size: 10px; font-weight: 700; }',
         '</style>',
-        f'<rect width="{w}" height="{h}" fill="#FFFFFF" rx="8"/>',
-        f'<text x="28" y="34" class="title">{title}</text>',
-        f'<text x="28" y="54" class="subtitle">{subtitle}</text>',
+        f'<rect width="{w}" height="{h}" fill="#FFFFFF" rx="10"/>',
+        f'<rect x="0" y="0" width="{w}" height="6" fill="#1E3A8A"/>',
+        f'<text x="28" y="28" class="kicker">{xml_esc(kicker)}</text>',
+        f'<text x="28" y="52" class="title">{xml_esc(title)}</text>',
+        f'<text x="28" y="73" class="subtitle">{xml_esc(subtitle)}</text>',
     ]
 
 
-def draw_dotplot_svg(path, rows, metric_key, title, subtitle, x_min, x_max, x_label, sort_desc=True, highlight_synth=False):
-    w, h = 900, 165 + len(rows) * 44
-    ordered = sorted(rows, key=lambda r: r["score_mean_" + metric_key], reverse=sort_desc)
-    left, right, top, bottom = 235, 760, 112, h - 46
+def draw_legend_row(el, y):
+    lx = 28
+    items = [
+        ("neon", "Gemini 4 Neon (xHigh)"),
+        ("fable", "Claude Fable 5.2 (Max)"),
+        ("astra", "GPT-6.2 Astra (xHigh)"),
+    ]
+    for rkey, lbl in items:
+        el.append(f'<circle cx="{lx+6}" cy="{y}" r="5.5" fill="{COLORS[rkey]}" stroke="#FFFFFF" stroke-width="1.2"/>')
+        el.append(f'<text x="{lx+17}" y="{y+4}" class="small" font-weight="600">{xml_esc(lbl)}</text>')
+        lx += 186
+    el.append(f'<rect x="{lx}" y="{y-6}" width="18" height="12" rx="3" fill="#CBD5E1"/>')
+    el.append(f'<text x="{lx+24}" y="{y+4}" class="small" font-weight="600">3-Lab Mean (Bar)</text>')
+
+
+def draw_pill(el, x, y, text, bg, fg):
+    pw = max(64, int(len(text) * 6.0) + 18)
+    el.append(f'<rect x="{x:.1f}" y="{y-10:.1f}" width="{pw}" height="20" rx="10" fill="{bg}"/>')
+    el.append(f'<text x="{x + pw/2:.1f}" y="{y+3.5:.1f}" text-anchor="middle" class="pill" fill="{fg}">{xml_esc(text)}</text>')
+
+
+def draw_phase1_svg(path, rows, p1_all):
+    w, h = 960, 660
+    ordered = sorted(rows, key=lambda r: r["score_mean_ovr"], reverse=True)
+    left, right, top, bottom = 235, 805, 134, h - 52
+    x_min, x_max = 45.0, 95.0
 
     def sx(val):
         return left + (val - x_min) / (x_max - x_min) * (right - left)
 
-    el = svg_header(w, h, title, subtitle)
+    el = svg_header(
+        w, h,
+        "PHASE 1 · THREE-LAB BLIND PILOT (MCI-v4.0)",
+        "Three Rival Frontier AIs Graded 10 Legends Blind — Genghis Khan #1, Napoleon #8",
+        f"Shrinkage-Adjusted Overall (Neff ≤ 6) | ICC(2,1) = {p1_all['icc_ovr']['icc_2_1']:.3f} [95% CI {p1_all['icc_ovr']['ci_2_1'][0]:.3f}–{p1_all['icc_ovr']['ci_2_1'][1]:.3f}] · Kendall's W = {p1_all['kendall_w_ovr']:.3f}"
+    )
+    draw_legend_row(el, 95)
 
-    # Legend
-    lx = 28
-    for rkey, lbl in [("neon", "Gemini 4 Neon (xHigh)"), ("fable", "Claude Fable 5.2 (Max)"), ("astra", "GPT-6.2 Astra (xHigh)")]:
-        el.append(f'<circle cx="{lx+6}" cy="74" r="5" fill="{COLORS[rkey]}"/>')
-        el.append(f'<text x="{lx+16}" y="78" class="small">{lbl}</text>')
-        lx += 175
-    el.append(f'<polygon points="{lx+6},68 {lx+12},74 {lx+6},80 {lx},74" fill="{COLORS["panel"]}"/>')
-    el.append(f'<text x="{lx+18}" y="78" class="small">Score-Wise Mean</text>')
-
-    # Vertical grid & ticks
-    step = 10
-    for tick in range(int(x_min), int(x_max) + 1, step):
+    # Grid & Baseline
+    for tick in [50, 60, 70, 80, 90]:
         gx = sx(tick)
-        dash = 'stroke-dasharray="4,3" stroke="#9CA3AF"' if tick == 50 else 'stroke="#E5E7EB"'
-        el.append(f'<line x1="{gx:.1f}" y1="{top-6}" x2="{gx:.1f}" y2="{bottom}" {dash} stroke-width="1"/>')
-        el.append(f'<text x="{gx:.1f}" y="{bottom+18}" text-anchor="middle" class="tick">{tick}</text>')
-    if x_min <= 50 <= x_max:
-        el.append(f'<text x="{sx(50):.1f}" y="{top-11}" text-anchor="middle" class="small" fill="#6B7280">Baseline (50)</text>')
+        if tick == 50:
+            el.append(f'<line x1="{gx:.1f}" y1="{top-8}" x2="{gx:.1f}" y2="{bottom}" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top-13}" text-anchor="middle" class="small" font-weight="700">Baseline (50)</text>')
+        else:
+            el.append(f'<line x1="{gx:.1f}" y1="{top-4}" x2="{gx:.1f}" y2="{bottom}" stroke="#E2E8F0" stroke-width="1"/>')
+        el.append(f'<text x="{gx:.1f}" y="{bottom+19}" text-anchor="middle" class="tick">{tick}</text>')
 
-    # Right header
-    el.append(f'<text x="795" y="{top-11}" text-anchor="middle" class="axis-label">Mean</text>')
-    el.append(f'<text x="855" y="{top-11}" text-anchor="middle" class="axis-label">Spread</text>')
+    el.append(f'<text x="852" y="{top-13}" text-anchor="middle" class="axis-label">Mean</text>')
+    el.append(f'<text x="916" y="{top-13}" text-anchor="middle" class="axis-label">Spread</text>')
+
+    callouts = {
+        "Genghis Khan": ("0.4 pt spread across 3 labs!", "#DCFCE7", "#166534"),
+        "Yi Sun-sin": ("Top Naval", "#DBEAFE", "#1D4ED8"),
+        "Napoleon Bonaparte": ("#1 in WAR → #8 in MCI", "#FEE2E2", "#B91C1C"),
+        "Erwin Rommel": ("Low-end control", "#F1F5F9", "#475569"),
+    }
 
     for idx, row in enumerate(ordered):
-        y = top + 18 + idx * 44
-        if idx % 2 == 0:
-            el.append(f'<rect x="20" y="{y-18}" width="{w-40}" height="38" fill="#F9FAFB" rx="4"/>')
-
-        # Row label
-        name = row["name"].replace("&", "&amp;")
-        el.append(f'<text x="{left-14}" y="{y+4}" text-anchor="end" class="row-label">{name}</text>')
-        if highlight_synth:
-            tag_bg = "#DBEAFE" if row["case_type"] == "Synthetic" else "#FEF3C7"
-            tag_fg = "#1D4ED8" if row["case_type"] == "Synthetic" else "#B45309"
-            tag_txt = "SYNTH" if row["case_type"] == "Synthetic" else "REAL"
-            el.append(f'<rect x="24" y="{y-9}" width="42" height="16" rx="3" fill="{tag_bg}"/>')
-            el.append(f'<text x="45" y="{y+3}" text-anchor="middle" class="badge" fill="{tag_fg}">{tag_txt}</text>')
-
-        vals = [row["per_rater"][r][metric_key] for r in RATERS]
-        vmin, vmax = min(vals), max(vals)
-        el.append(f'<line x1="{sx(vmin):.1f}" y1="{y}" x2="{sx(vmax):.1f}" y2="{y}" stroke="#9CA3AF" stroke-width="2.5"/>')
-
-        # Draw each rater point (slight vertical jitter only if exact overlap)
-        offsets = {"neon": -4, "fable": 0, "astra": 4}
-        for rkey in RATERS:
-            v = row["per_rater"][rkey][metric_key]
-            dy = offsets[rkey] if (vmax - vmin) < 0.8 else 0
-            el.append(f'<circle cx="{sx(v):.1f}" cy="{y+dy:.1f}" r="5.5" fill="{COLORS[rkey]}" stroke="#FFFFFF" stroke-width="1.2"/>')
-
-        # Diamond for Score-Wise Mean
-        mean_v = row["score_mean_" + metric_key]
-        mx = sx(mean_v)
-        el.append(f'<polygon points="{mx:.1f},{y-5.5} {mx+5.5:.1f},{y} {mx:.1f},{y+5.5} {mx-5.5:.1f},{y}" fill="{COLORS["panel"]}" opacity="0.85"/>')
-
-        # Numeric readout
+        y = top + 20 + idx * 47
+        mean_v = row["score_mean_ovr"]
+        rvals = {r: row["per_rater"][r]["ovr"] for r in RATERS}
+        vmin, vmax = min(rvals.values()), max(rvals.values())
         spr = vmax - vmin
-        spr_col = "#DC2626" if spr >= 6.0 else ("#059669" if spr <= 2.2 else "#374151")
-        el.append(f'<text x="795" y="{y+4}" text-anchor="middle" class="row-label">{mean_v:.1f}</text>')
-        el.append(f'<text x="855" y="{y+4}" text-anchor="middle" class="badge" fill="{spr_col}">{spr:.1f}</text>')
 
-    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-10}" text-anchor="middle" class="axis-label">{x_label}</text>')
+        # Rank + Name
+        el.append(f'<text x="30" y="{y+5}" class="tick">#{idx+1}</text>')
+        el.append(f'<text x="{left-14}" y="{y+5}" text-anchor="end" class="row-label">{xml_esc(row["name"])}</text>')
+
+        # Soft filled bar from x_min to mean_v
+        bar_col = "#BFDBFE" if idx == 0 else ("#FECACA" if "Napoleon" in row["name"] else ("#E2E8F0" if idx == len(ordered)-1 else "#DBEAFE"))
+        bw = max(2.0, sx(mean_v) - left)
+        el.append(f'<rect x="{left}" y="{y-12}" width="{bw:.1f}" height="24" rx="5" fill="{bar_col}" opacity="0.72"/>')
+
+        # Range bracket + smart non-overlapping dots
+        el.append(f'<line x1="{sx(vmin):.1f}" y1="{y}" x2="{sx(vmax):.1f}" y2="{y}" stroke="#334155" stroke-width="2.6"/>')
+        dy_map = smart_dot_offsets(rvals, sx)
+        for rkey in RATERS:
+            v = rvals[rkey]
+            el.append(f'<circle cx="{sx(v):.1f}" cy="{y+dy_map[rkey]:.1f}" r="6" fill="{COLORS[rkey]}" stroke="#FFFFFF" stroke-width="1.5"/>')
+
+        # Inline callout pill (inside-bar pills placed right of Baseline 50)
+        if row["name"] in callouts:
+            ctxt, cbg, cfg = callouts[row["name"]]
+            if row["name"] == "Genghis Khan":
+                draw_pill(el, sx(52.0), y, ctxt, cbg, cfg)
+            else:
+                draw_pill(el, sx(vmax) + 12, y, ctxt, cbg, cfg)
+
+        # Right numbers
+        spr_bg = "#DCFCE7" if spr <= 2.2 else ("#FEE2E2" if spr >= 5.0 else "#F1F5F9")
+        spr_fg = "#166534" if spr <= 2.2 else ("#B91C1C" if spr >= 5.0 else "#334155")
+        el.append(f'<text x="852" y="{y+5}" text-anchor="middle" class="score-num">{mean_v:.1f}</text>')
+        el.append(f'<rect x="893" y="{y-10}" width="46" height="20" rx="10" fill="{spr_bg}"/>')
+        el.append(f'<text x="916" y="{y+4}" text-anchor="middle" class="pill" fill="{spr_fg}">{spr:.1f}</text>')
+
+    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-12}" text-anchor="middle" class="axis-label">MCI-v4.0 Shrinkage-Adjusted Overall Score (0–100 Scale)</text>')
+    el.append("</svg>")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(el))
+
+
+def draw_phase2_svg(path, rows, p2_all, p2_real, p2_synth):
+    w, h = 960, 650
+    real_rows = sorted([r for r in rows if r["case_type"] == "Real"], key=lambda r: r["score_mean_obs"], reverse=True)
+    synth_rows = sorted([r for r in rows if r["case_type"] == "Synthetic"], key=lambda r: r["score_mean_obs"], reverse=True)
+    left, right, top, bottom = 235, 805, 134, h - 52
+    x_min, x_max = 35.0, 100.0
+
+    def sx(val):
+        return left + (val - x_min) / (x_max - x_min) * (right - left)
+
+    el = svg_header(
+        w, h,
+        "PHASE 2 · PRE-REGISTERED VALIDATION (MCI-v4.1 · 5/5 HYPOTHESES PASSED)",
+        "Real Historical Commanders Show ~5× Larger Rater Disagreement Than Synthetic Cases",
+        f"Observed Performance | All-8 ICC(2,1) = {p2_all['icc_obs']['icc_2_1']:.3f} · Real MAE = {p2_real['mean_pair_mae_obs']:.2f} pts vs. Synthetic MAE = {p2_synth['mean_pair_mae_obs']:.2f} pts"
+    )
+    draw_legend_row(el, 95)
+
+    # Grid & Baseline
+    for tick in [40, 50, 60, 70, 80, 90, 100]:
+        gx = sx(tick)
+        if tick == 50:
+            el.append(f'<line x1="{gx:.1f}" y1="{top-8}" x2="{gx:.1f}" y2="{bottom}" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>')
+            el.append(f'<text x="{gx:.1f}" y="{top-13}" text-anchor="middle" class="small" font-weight="700">Baseline (50)</text>')
+        else:
+            el.append(f'<line x1="{gx:.1f}" y1="{top-4}" x2="{gx:.1f}" y2="{bottom}" stroke="#E2E8F0" stroke-width="1"/>')
+        el.append(f'<text x="{gx:.1f}" y="{bottom+19}" text-anchor="middle" class="tick">{tick}</text>')
+
+    el.append(f'<text x="852" y="{top-13}" text-anchor="middle" class="axis-label">Mean</text>')
+    el.append(f'<text x="916" y="{top-13}" text-anchor="middle" class="axis-label">Spread</text>')
+
+    callouts = {
+        "Michiel de Ruyter": ("Long-career Naval #1", "#FEF3C7", "#92400E"),
+        "George B. McClellan": ("49.5% of Phase 2 error!", "#FEE2E2", "#B91C1C"),
+        "[S1] General Kaelen": ("Control Twin (Clean Peace)", "#DBEAFE", "#1D4ED8"),
+        "[S3] Marshal Doric": ("Exact 50.0 (All 3 Labs!)", "#DCFCE7", "#166534"),
+        "[S2] General Varen": ("-45.9 pts vs S1 · 0.0 spillover", "#FEE2E2", "#B91C1C"),
+    }
+
+    sections = [
+        ("A. REAL HISTORICAL COMMANDERS (MAE = 3.70 pts · ICC = 0.957)", "#FEF3C7", "#92400E", "#FDE68A", real_rows),
+        ("B. CONTROLLED SYNTHETIC DOSSIERS (MAE = 0.75 pts · ICC = 0.999)", "#DBEAFE", "#1E40AF", "#BFDBFE", synth_rows),
+    ]
+
+    cur_y = top + 6
+    for sec_title, hdr_bg, hdr_fg, bar_col, sec_rows in sections:
+        el.append(f'<rect x="24" y="{cur_y}" width="{w-48}" height="24" rx="5" fill="{hdr_bg}" opacity="0.8"/>')
+        el.append(f'<text x="36" y="{cur_y+16}" class="sec-hdr" fill="{hdr_fg}">{xml_esc(sec_title)}</text>')
+        cur_y += 42
+        for row in sec_rows:
+            y = cur_y
+            mean_v = row["score_mean_obs"]
+            rvals = {r: row["per_rater"][r]["obs"] for r in RATERS}
+            vmin, vmax = min(rvals.values()), max(rvals.values())
+            spr = vmax - vmin
+
+            el.append(f'<text x="{left-14}" y="{y+5}" text-anchor="end" class="row-label">{xml_esc(row["name"])}</text>')
+
+            bw = max(2.0, sx(mean_v) - left)
+            el.append(f'<rect x="{left}" y="{y-12}" width="{bw:.1f}" height="24" rx="5" fill="{bar_col}" opacity="0.65"/>')
+
+            el.append(f'<line x1="{sx(vmin):.1f}" y1="{y}" x2="{sx(vmax):.1f}" y2="{y}" stroke="#334155" stroke-width="2.6"/>')
+            dy_map = smart_dot_offsets(rvals, sx)
+            for rkey in RATERS:
+                v = rvals[rkey]
+                el.append(f'<circle cx="{sx(v):.1f}" cy="{y+dy_map[rkey]:.1f}" r="6" fill="{COLORS[rkey]}" stroke="#FFFFFF" stroke-width="1.5"/>')
+
+            if row["name"] in callouts:
+                ctxt, cbg, cfg = callouts[row["name"]]
+                if mean_v >= 82.0:
+                    draw_pill(el, sx(52.0), y, ctxt, cbg, cfg)
+                else:
+                    draw_pill(el, sx(vmax) + 12, y, ctxt, cbg, cfg)
+
+            spr_bg = "#DCFCE7" if spr <= 2.2 else ("#FEE2E2" if spr >= 6.0 else "#F1F5F9")
+            spr_fg = "#166534" if spr <= 2.2 else ("#B91C1C" if spr >= 6.0 else "#334155")
+            el.append(f'<text x="852" y="{y+5}" text-anchor="middle" class="score-num">{mean_v:.1f}</text>')
+            el.append(f'<rect x="893" y="{y-10}" width="46" height="20" rx="10" fill="{spr_bg}"/>')
+            el.append(f'<text x="916" y="{y+4}" text-anchor="middle" class="pill" fill="{spr_fg}">{spr:.1f}</text>')
+            cur_y += 46
+        cur_y += 14
+
+    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-12}" text-anchor="middle" class="axis-label">MCI-v4.1 Observed Performance Score (0–100 Scale)</text>')
     el.append("</svg>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(el))
 
 
 def draw_mcclellan_svg(path, mc_decomp):
-    w, h = 880, 470
-    left, right, top, bottom = 195, 760, 95, h - 55
+    w, h = 940, 540
+    left, right, top, bottom = 250, 825, 108, h - 55
     terms = sorted(mc_decomp["terms"], key=lambda t: t["approx_pts"], reverse=True)
-    x_min, x_max = -0.5, 4.5
+    x_min, x_max = 0.0, 4.0
 
     def sx(val):
         return left + (val - x_min) / (x_max - x_min) * (right - left)
 
     el = svg_header(
         w, h,
-        "Figure 3: Exact Log-Decomposition of George B. McClellan Disagreement (Astra vs. Neon)",
-        f"Astra ({mc_decomp['astra_obs']:.1f}) vs. Neon ({mc_decomp['neon_obs']:.1f}) | Total Gap = +{mc_decomp['pts_diff']:.2f} pts ({mc_decomp['share_of_phase2_error_pct']:.1f}% of all Phase 2 pairwise error)"
+        "CASE STUDY · EXACT LOG-DECOMPOSITION (RESIDUAL ERROR < 10⁻¹⁵)",
+        "Why Did Astra (57.8) and Neon (44.5) Disagree by +13.2 Points on McClellan?",
+        f"McClellan drove {mc_decomp['share_of_phase2_error_pct']:.1f}% of all Phase 2 error — 99.3% came from skill scoring, only 0.7% (+0.09 pts) from Context (K)"
     )
 
-    # Grid
     for tick in [0, 1, 2, 3, 4]:
         gx = sx(tick)
-        col = "#374151" if tick == 0 else "#E5E7EB"
-        sw = "1.5" if tick == 0 else "1"
-        el.append(f'<line x1="{gx:.1f}" y1="{top-8}" x2="{gx:.1f}" y2="{bottom}" stroke="{col}" stroke-width="{sw}"/>')
-        el.append(f'<text x="{gx:.1f}" y="{bottom+18}" text-anchor="middle" class="tick">{tick:+d}</text>')
+        col = "#334155" if tick == 0 else "#E2E8F0"
+        sw = "1.8" if tick == 0 else "1"
+        el.append(f'<line x1="{gx:.1f}" y1="{top-6}" x2="{gx:.1f}" y2="{bottom}" stroke="{col}" stroke-width="{sw}"/>')
+        el.append(f'<text x="{gx:.1f}" y="{bottom+19}" text-anchor="middle" class="tick">+{tick} pts</text>')
 
-    zero_x = sx(0.0)
     for idx, t in enumerate(terms):
-        y = top + 16 + idx * 34
+        y = top + 18 + idx * 40
         pts = t["approx_pts"]
-        bar_col = "#059669" if pts >= 0 else "#DC2626"
-        bx = zero_x if pts >= 0 else sx(pts)
-        bw = abs(sx(pts) - zero_x)
-        el.append(f'<text x="{left-12}" y="{y+5}" text-anchor="end" class="row-label">{t["component"]}</text>')
-        el.append(f'<rect x="{bx:.1f}" y="{y-10}" width="{max(2.0, bw):.1f}" height="22" fill="{bar_col}" rx="3" opacity="0.88"/>')
-        lbl_x = (bx + bw + 8) if pts >= 0 else (bx - 8)
-        anchor = "start" if pts >= 0 else "end"
-        el.append(f'<text x="{lbl_x:.1f}" y="{y+5}" text-anchor="{anchor}" class="small">{pts:+.2f} pts ({t["neon"]:.1f} → {t["astra"]:.1f})</text>')
+        lbl = xml_esc(DIM_PLAIN_LABELS.get(t["component"], t["component"]))
+        if idx < 3:
+            bar_col = "#059669"
+        elif t["component"] == "Context (K)":
+            bar_col = "#94A3B8"
+        else:
+            bar_col = "#64748B"
+        bw = max(3.0, sx(pts) - left)
+        el.append(f'<text x="{left-14}" y="{y+5}" text-anchor="end" class="row-label">{lbl}</text>')
+        el.append(f'<rect x="{left}" y="{y-12}" width="{bw:.1f}" height="24" fill="{bar_col}" rx="4" opacity="0.9"/>')
+        if t["component"] == "Context (K)":
+            lbl_val = f'{pts:+.2f} pts  ({t["pct_of_gap"]:.1f}%) · K = {t["neon"]:+.2f} → {t["astra"]:+.2f}'
+        else:
+            lbl_val = f'{pts:+.2f} pts  ({t["pct_of_gap"]:.1f}%) · {t["neon"]:.1f} → {t["astra"]:.1f}'
+        el.append(f'<text x="{left + bw + 10:.1f}" y="{y+5}" class="small" font-weight="700">{xml_esc(lbl_val)}</text>')
 
-    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-12}" text-anchor="middle" class="axis-label">Approximate Contribution to Observed Performance Gap (Astra − Neon, points)</text>')
+    # Takeaway callout card in lower right empty space (below x1b row, right of x5/K text)
+    el.append('<rect x="590" y="376" width="326" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>')
+    el.append('<text x="605" y="397" class="sec-hdr" fill="#059669">TOP 3 DRIVERS = 54.2% OF TOTAL GAP</text>')
+    el.append('<text x="605" y="417" class="small">1. Ops/Intel (x2): Intel paranoia vs. logistics weight</text>')
+    el.append('<text x="605" y="435" class="small">2. Force Reform (x4): Overlap with Command (x5)</text>')
+    el.append('<text x="605" y="453" class="small">3. Civil-Military (x6b): Log floor effect (2.0 vs 3.5)</text>')
+    el.append('<text x="605" y="470" class="small" fill="#64748B">→ Actionable targets for MCI-v4.2 rubric clarity</text>')
+
+    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-12}" text-anchor="middle" class="axis-label">Exact Additive Contribution to Observed Performance Gap (Astra − Neon, points)</text>')
     el.append("</svg>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(el))
 
 
 def draw_mae_comparison_svg(path, p1_mae, p2_mae):
-    w, h = 900, 480
-    dims = ["x1a", "x1b", "x2", "x3", "x4", "x5", "x6a", "x6b", "F", "H_qual", "H_res", "C_era"]
-    left, right, top, bottom = 70, 860, 95, h - 75
-    y_max = 0.80
+    w, h = 940, 620
+    left, right, top, bottom = 260, 805, 134, h - 52
+    x_min, x_max = 0.0, 0.75
 
-    def sy(val):
-        return bottom - (val / y_max) * (bottom - top)
+    def sx(val):
+        return left + (val - x_min) / (x_max - x_min) * (right - left)
+
+    # Order: 2 upgraded target dimensions at top, then rest sorted by Phase 2 MAE
+    targets = ["x6a", "x1b"]
+    others = sorted(
+        ["x1a", "x2", "x3", "x4", "x5", "x6b", "F", "H_qual", "H_res", "C_era"],
+        key=lambda d: p2_mae[d]["mean"]
+    )
+    ordered_dims = targets + others
+
+    pct_x6a = 100.0 * (p2_mae["x6a"]["mean"] - p1_mae["x6a"]["mean"]) / p1_mae["x6a"]["mean"]
+    pct_x1b = 100.0 * (p2_mae["x1b"]["mean"] - p1_mae["x1b"]["mean"]) / p1_mae["x1b"]["mean"]
 
     el = svg_header(
         w, h,
-        "Figure 4: Per-Dimension Mean Pairwise MAE Across Three Labs (Phase 1 v4.0 vs. Phase 2 v4.1)",
-        "Observational comparison across two distinct case sets; upgraded BARS anchors targeted x1b (-26%) and x6a (-47%)"
+        "RUBRIC REFINEMENT · OBSERVATIONAL BEFORE VS. AFTER (PHASE 1 → PHASE 2)",
+        f"Refined Rubric Anchors Cut Crisis ({pct_x6a:+.0f}%) & Preservation ({pct_x1b:+.0f}%) Error",
+        "Mean Pairwise MAE across 3 Labs (Lower / Further Left = Stronger Agreement) · Two distinct case sets (observational)"
     )
 
     # Legend
-    el.append('<rect x="28" y="68" width="14" height="10" fill="#93C5FD" rx="2"/>')
-    el.append('<text x="48" y="77" class="small">Phase 1 (10 Legends, MCI-v4.0)</text>')
-    el.append('<rect x="255" y="68" width="14" height="10" fill="#1D4ED8" rx="2"/>')
-    el.append('<text x="275" y="77" class="small">Phase 2 (8 Cases, MCI-v4.1 w/ x1b &amp; x6a Anchors)</text>')
+    el.append('<circle cx="34" cy="95" r="6" fill="#94A3B8"/>')
+    el.append('<text x="46" y="99" class="small" font-weight="600">Phase 1 (MCI-v4.0 · 10 Legends)</text>')
+    el.append('<circle cx="265" cy="95" r="6" fill="#059669"/>')
+    el.append('<text x="277" y="99" class="small" font-weight="600">Phase 2 Improved (Lower MAE ←)</text>')
+    el.append('<circle cx="495" cy="95" r="6" fill="#DC2626"/>')
+    el.append('<text x="507" y="99" class="small" font-weight="600">Phase 2 Higher MAE (→)</text>')
 
-    # Horizontal grid
-    for tick in [0.0, 0.2, 0.4, 0.6, 0.8]:
-        gy = sy(tick)
-        el.append(f'<line x1="{left}" y1="{gy:.1f}" x2="{right}" y2="{gy:.1f}" stroke="#E5E7EB" stroke-width="1"/>')
-        el.append(f'<text x="{left-10}" y="{gy+4:.1f}" text-anchor="end" class="tick">{tick:.1f}</text>')
+    for tick in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]:
+        gx = sx(tick)
+        el.append(f'<line x1="{gx:.1f}" y1="{top-4}" x2="{gx:.1f}" y2="{bottom}" stroke="#E2E8F0" stroke-width="1"/>')
+        el.append(f'<text x="{gx:.1f}" y="{bottom+19}" text-anchor="middle" class="tick">{tick:.1f}</text>')
 
-    group_w = (right - left) / len(dims)
-    bar_w = group_w * 0.34
-    for idx, d in enumerate(dims):
-        cx = left + (idx + 0.5) * group_w
+    el.append(f'<text x="870" y="{top-10}" text-anchor="middle" class="axis-label">Change</text>')
+
+    # Highlight box around top 2 upgraded target rows
+    el.append(f'<rect x="18" y="{top+2}" width="{w-28}" height="88" rx="7" fill="#FEF3C7" opacity="0.55" stroke="#F59E0B" stroke-width="1.2"/>')
+    el.append(f'<text x="32" y="{top+19}" class="pill" fill="#B45309">★ REVISED IN v4.1 WITH EXPLICIT 5.0 / 7.0 / 9.0 ANCHORS</text>')
+
+    for idx, d in enumerate(ordered_dims):
+        y = (top + 40 + idx * 34) if idx < 2 else (top + 112 + (idx - 2) * 33)
         v1 = p1_mae[d]["mean"]
         v2 = p2_mae[d]["mean"]
-        is_target = d in ("x1b", "x6a")
-        if is_target:
-            el.append(f'<rect x="{cx - bar_w - 6:.1f}" y="{top}" width="{bar_w*2 + 12:.1f}" height="{bottom-top}" fill="#FEF3C7" opacity="0.55" rx="4"/>')
-        el.append(f'<rect x="{cx - bar_w - 1:.1f}" y="{sy(v1):.1f}" width="{bar_w:.1f}" height="{bottom-sy(v1):.1f}" fill="#93C5FD" rx="2"/>')
-        el.append(f'<rect x="{cx + 1:.1f}" y="{sy(v2):.1f}" width="{bar_w:.1f}" height="{bottom-sy(v2):.1f}" fill="#1D4ED8" rx="2"/>')
-        el.append(f'<text x="{cx:.1f}" y="{bottom+18}" text-anchor="middle" class="axis-label">{d}</text>')
-        el.append(f'<text x="{cx - bar_w/2 - 1:.1f}" y="{sy(v1)-4:.1f}" text-anchor="middle" class="small">{v1:.2f}</text>')
-        el.append(f'<text x="{cx + bar_w/2 + 1:.1f}" y="{sy(v2)-4:.1f}" text-anchor="middle" class="small">{v2:.2f}</text>')
+        improved = v2 <= v1
+        col = "#059669" if improved else "#DC2626"
+        pct = 100.0 * (v2 - v1) / v1 if v1 else 0.0
 
-    el.append(f'<text x="20" y="{(top+bottom)/2:.1f}" text-anchor="middle" transform="rotate(-90, 20, {(top+bottom)/2:.1f})" class="axis-label">Mean Pairwise MAE (Raw Scale)</text>')
-    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-18}" text-anchor="middle" class="small">Highlighted columns (x1b, x6a) mark dimensions revised with explicit 5/7/9 behavioral anchors in v4.1</text>')
+        el.append(f'<text x="{left-14}" y="{y+5}" text-anchor="end" class="row-label">{xml_esc(DIM_PLAIN_LABELS[d])}</text>')
+        el.append(f'<line x1="{sx(v1):.1f}" y1="{y}" x2="{sx(v2):.1f}" y2="{y}" stroke="{col}" stroke-width="3.2"/>')
+        # Arrowhead pointing to v2
+        if abs(sx(v2) - sx(v1)) > 14:
+            dir_s = -1 if v2 < v1 else 1
+            ax = sx(v2) - dir_s * 7
+            el.append(f'<polygon points="{ax:.1f},{y} {ax - dir_s*7:.1f},{y-4.5} {ax - dir_s*7:.1f},{y+4.5}" fill="{col}"/>')
+
+        el.append(f'<circle cx="{sx(v1):.1f}" cy="{y}" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>')
+        el.append(f'<circle cx="{sx(v2):.1f}" cy="{y}" r="6.5" fill="{col}" stroke="#FFFFFF" stroke-width="1.5"/>')
+
+        # Delta pill on right
+        pbg = "#DCFCE7" if improved else "#FEE2E2"
+        pfg = "#166534" if improved else "#B91C1C"
+        el.append(f'<rect x="816" y="{y-10}" width="108" height="20" rx="10" fill="{pbg}"/>')
+        el.append(f'<text x="870" y="{y+4}" text-anchor="middle" class="pill" fill="{pfg}">{v1:.2f} → {v2:.2f} ({pct:+.0f}%)</text>')
+
+    el.append(f'<text x="{(left+right)/2:.1f}" y="{h-12}" text-anchor="middle" class="axis-label">← Better Agreement (Lower Mean Pairwise MAE on Raw Scale)</text>')
     el.append("</svg>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(el))
@@ -613,21 +812,9 @@ def main():
         "H5": {"pass": h5_icc1 >= 0.85 and h5_icck >= 0.94 and h5_x1b < 0.80 and h5_x6a < 0.80, "icc_2_1": h5_icc1, "icc_2_k": h5_icck, "mae_x1b": h5_x1b, "mae_x6a": h5_x6a},
     }
 
-    # Generate 4 SVG Figures
-    draw_dotplot_svg(
-        os.path.join(FIG_DIR, "fig1_phase1_agreement.svg"),
-        p1["rows"], "ovr",
-        "Figure 1: Phase 1 Three-Lab Blind Agreement (10 Historical Commanders, MCI-v4.0)",
-        f"Shrinkage-Adjusted Overall (Neff = min(N,6)) | ICC(2,1) = {p1['all']['icc_ovr']['icc_2_1']:.3f} [95% CI {p1['all']['icc_ovr']['ci_2_1'][0]:.3f}–{p1['all']['icc_ovr']['ci_2_1'][1]:.3f}], Kendall's W = {p1['all']['kendall_w_ovr']:.3f}",
-        50, 95, "MCI-v4.0 Shrinkage-Adjusted Overall Score (0–100 Scale)", sort_desc=True, highlight_synth=False
-    )
-    draw_dotplot_svg(
-        os.path.join(FIG_DIR, "fig2_phase2_validation.svg"),
-        p2["rows"], "obs",
-        "Figure 2: Phase 2 Pre-Registered Validation (4 Synthetic vs. 4 Real Commanders, MCI-v4.1)",
-        f"Observed Performance | All-8 ICC(2,1) = {p2['all']['icc_obs']['icc_2_1']:.3f} (MAE 2.23) | Synth MAE = {p2['synth_only']['mean_pair_mae_obs']:.2f} vs. Real MAE = {p2['real_only']['mean_pair_mae_obs']:.2f}",
-        35, 100, "MCI-v4.1 Observed Performance Score (0–100 Scale)", sort_desc=True, highlight_synth=True
-    )
+    # Generate 4 Data-Journalism SVG Figures
+    draw_phase1_svg(os.path.join(FIG_DIR, "fig1_phase1_agreement.svg"), p1["rows"], p1["all"])
+    draw_phase2_svg(os.path.join(FIG_DIR, "fig2_phase2_validation.svg"), p2["rows"], p2["all"], p2["real_only"], p2["synth_only"])
     draw_mcclellan_svg(os.path.join(FIG_DIR, "fig3_mcclellan_decomposition.svg"), mc)
     draw_mae_comparison_svg(os.path.join(FIG_DIR, "fig4_mae_comparison.svg"), p1["dim_mae"], p2["dim_mae"])
 

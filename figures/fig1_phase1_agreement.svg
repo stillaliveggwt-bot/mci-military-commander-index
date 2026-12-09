@@ -1,122 +1,150 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="605" viewBox="0 0 900 605">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660">
 <style>
-  text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1F2937; }
-  .title { font-size: 18px; font-weight: 700; }
-  .subtitle { font-size: 12px; fill: #6B7280; }
-  .axis-label { font-size: 11px; fill: #4B5563; font-weight: 600; }
-  .tick { font-size: 10.5px; fill: #6B7280; }
-  .row-label { font-size: 12px; font-weight: 600; fill: #111827; }
-  .small { font-size: 10px; fill: #4B5563; }
-  .badge { font-size: 10px; font-weight: 700; }
+  text { font-family: "Segoe UI", -apple-system, Arial, sans-serif; fill: #0F172A; }
+  .kicker { font-size: 10.5px; font-weight: 800; fill: #2563EB; letter-spacing: 0.08em; text-transform: uppercase; }
+  .title { font-size: 19.5px; font-weight: 800; fill: #0F172A; }
+  .subtitle { font-size: 12.5px; fill: #475569; }
+  .sec-hdr { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .axis-label { font-size: 11.5px; fill: #334155; font-weight: 700; }
+  .tick { font-size: 11px; fill: #64748B; font-weight: 600; }
+  .row-label { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .score-num { font-size: 13.5px; font-weight: 800; fill: #0F172A; }
+  .small { font-size: 11px; fill: #475569; }
+  .pill { font-size: 10px; font-weight: 700; }
 </style>
-<rect width="900" height="605" fill="#FFFFFF" rx="8"/>
-<text x="28" y="34" class="title">Figure 1: Phase 1 Three-Lab Blind Agreement (10 Historical Commanders, MCI-v4.0)</text>
-<text x="28" y="54" class="subtitle">Shrinkage-Adjusted Overall (Neff = min(N,6)) | ICC(2,1) = 0.949 [95% CI 0.834–0.987], Kendall's W = 0.952</text>
-<circle cx="34" cy="74" r="5" fill="#2563EB"/>
-<text x="44" y="78" class="small">Gemini 4 Neon (xHigh)</text>
-<circle cx="209" cy="74" r="5" fill="#D97706"/>
-<text x="219" y="78" class="small">Claude Fable 5.2 (Max)</text>
-<circle cx="384" cy="74" r="5" fill="#059669"/>
-<text x="394" y="78" class="small">GPT-6.2 Astra (xHigh)</text>
-<polygon points="559,68 565,74 559,80 553,74" fill="#111827"/>
-<text x="571" y="78" class="small">Score-Wise Mean</text>
-<line x1="235.0" y1="106" x2="235.0" y2="559" stroke-dasharray="4,3" stroke="#9CA3AF" stroke-width="1"/>
-<text x="235.0" y="577" text-anchor="middle" class="tick">50</text>
-<line x1="351.7" y1="106" x2="351.7" y2="559" stroke="#E5E7EB" stroke-width="1"/>
-<text x="351.7" y="577" text-anchor="middle" class="tick">60</text>
-<line x1="468.3" y1="106" x2="468.3" y2="559" stroke="#E5E7EB" stroke-width="1"/>
-<text x="468.3" y="577" text-anchor="middle" class="tick">70</text>
-<line x1="585.0" y1="106" x2="585.0" y2="559" stroke="#E5E7EB" stroke-width="1"/>
-<text x="585.0" y="577" text-anchor="middle" class="tick">80</text>
-<line x1="701.7" y1="106" x2="701.7" y2="559" stroke="#E5E7EB" stroke-width="1"/>
-<text x="701.7" y="577" text-anchor="middle" class="tick">90</text>
-<text x="235.0" y="101" text-anchor="middle" class="small" fill="#6B7280">Baseline (50)</text>
-<text x="795" y="101" text-anchor="middle" class="axis-label">Mean</text>
-<text x="855" y="101" text-anchor="middle" class="axis-label">Spread</text>
-<rect x="20" y="112" width="860" height="38" fill="#F9FAFB" rx="4"/>
-<text x="221" y="134" text-anchor="end" class="row-label">Genghis Khan</text>
-<line x1="656.4" y1="130" x2="661.6" y2="130" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="661.6" cy="126.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="659.2" cy="130.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="656.4" cy="134.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="659.1,124.5 664.6,130 659.1,135.5 653.6,130" fill="#111827" opacity="0.85"/>
-<text x="795" y="134" text-anchor="middle" class="row-label">86.3</text>
-<text x="855" y="134" text-anchor="middle" class="badge" fill="#059669">0.4</text>
-<text x="221" y="178" text-anchor="end" class="row-label">Gustavus Adolphus</text>
-<line x1="563.2" y1="174" x2="587.9" y2="174" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="583.9" cy="174.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="563.2" cy="174.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="587.9" cy="174.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="578.3,168.5 583.8,174 578.3,179.5 572.8,174" fill="#111827" opacity="0.85"/>
-<text x="795" y="178" text-anchor="middle" class="row-label">79.4</text>
-<text x="855" y="178" text-anchor="middle" class="badge" fill="#059669">2.1</text>
-<rect x="20" y="200" width="860" height="38" fill="#F9FAFB" rx="4"/>
-<text x="221" y="222" text-anchor="end" class="row-label">Yi Sun-sin</text>
-<line x1="567.7" y1="218" x2="587.2" y2="218" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="567.7" cy="218.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="578.9" cy="218.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="587.2" cy="218.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="577.9,212.5 583.4,218 577.9,223.5 572.4,218" fill="#111827" opacity="0.85"/>
-<text x="795" y="222" text-anchor="middle" class="row-label">79.4</text>
-<text x="855" y="222" text-anchor="middle" class="badge" fill="#059669">1.7</text>
-<text x="221" y="266" text-anchor="end" class="row-label">Prince Eugene of Savoy</text>
-<line x1="551.6" y1="262" x2="576.9" y2="262" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="576.9" cy="262.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="551.6" cy="262.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="574.9" cy="262.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="567.8,256.5 573.3,262 567.8,267.5 562.3,262" fill="#111827" opacity="0.85"/>
-<text x="795" y="266" text-anchor="middle" class="row-label">78.5</text>
-<text x="855" y="266" text-anchor="middle" class="badge" fill="#059669">2.2</text>
-<rect x="20" y="288" width="860" height="38" fill="#F9FAFB" rx="4"/>
-<text x="221" y="310" text-anchor="end" class="row-label">Timur (Tamerlane)</text>
-<line x1="505.6" y1="306" x2="569.8" y2="306" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="533.9" cy="306.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="505.6" cy="306.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="569.8" cy="306.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="536.4,300.5 541.9,306 536.4,311.5 530.9,306" fill="#111827" opacity="0.85"/>
-<text x="795" y="310" text-anchor="middle" class="row-label">75.8</text>
-<text x="855" y="310" text-anchor="middle" class="badge" fill="#374151">5.5</text>
-<text x="221" y="354" text-anchor="end" class="row-label">Julius Caesar</text>
-<line x1="512.2" y1="350" x2="548.8" y2="350" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="514.3" cy="350.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="512.2" cy="350.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="548.8" cy="350.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="525.1,344.5 530.6,350 525.1,355.5 519.6,350" fill="#111827" opacity="0.85"/>
-<text x="795" y="354" text-anchor="middle" class="row-label">74.9</text>
-<text x="855" y="354" text-anchor="middle" class="badge" fill="#374151">3.1</text>
-<rect x="20" y="376" width="860" height="38" fill="#F9FAFB" rx="4"/>
-<text x="221" y="398" text-anchor="end" class="row-label">Alexander Suvorov</text>
-<line x1="514.1" y1="394" x2="532.7" y2="394" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="532.7" cy="394.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="517.9" cy="394.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="514.1" cy="394.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="521.6,388.5 527.1,394 521.6,399.5 516.1,394" fill="#111827" opacity="0.85"/>
-<text x="795" y="398" text-anchor="middle" class="row-label">74.6</text>
-<text x="855" y="398" text-anchor="middle" class="badge" fill="#059669">1.6</text>
-<text x="221" y="442" text-anchor="end" class="row-label">Napoleon Bonaparte</text>
-<line x1="468.1" y1="438" x2="515.0" y2="438" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="468.1" cy="438.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="471.4" cy="438.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="515.0" cy="438.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="484.9,432.5 490.4,438 484.9,443.5 479.4,438" fill="#111827" opacity="0.85"/>
-<text x="795" y="442" text-anchor="middle" class="row-label">71.4</text>
-<text x="855" y="442" text-anchor="middle" class="badge" fill="#374151">4.0</text>
-<rect x="20" y="464" width="860" height="38" fill="#F9FAFB" rx="4"/>
-<text x="221" y="486" text-anchor="end" class="row-label">Admiral Togo Heihachiro</text>
-<line x1="419.8" y1="482" x2="482.6" y2="482" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="431.8" cy="482.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="419.8" cy="482.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="482.6" cy="482.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="444.7,476.5 450.2,482 444.7,487.5 439.2,482" fill="#111827" opacity="0.85"/>
-<text x="795" y="486" text-anchor="middle" class="row-label">68.0</text>
-<text x="855" y="486" text-anchor="middle" class="badge" fill="#374151">5.4</text>
-<text x="221" y="530" text-anchor="end" class="row-label">Erwin Rommel</text>
-<line x1="271.9" y1="526" x2="329.9" y2="526" stroke="#9CA3AF" stroke-width="2.5"/>
-<circle cx="271.9" cy="526.0" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="329.9" cy="526.0" r="5.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
-<circle cx="319.5" cy="526.0" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
-<polygon points="307.1,520.5 312.6,526 307.1,531.5 301.6,526" fill="#111827" opacity="0.85"/>
-<text x="795" y="530" text-anchor="middle" class="row-label">56.2</text>
-<text x="855" y="530" text-anchor="middle" class="badge" fill="#374151">5.0</text>
-<text x="497.5" y="595" text-anchor="middle" class="axis-label">MCI-v4.0 Shrinkage-Adjusted Overall Score (0–100 Scale)</text>
+<rect width="960" height="660" fill="#FFFFFF" rx="10"/>
+<rect x="0" y="0" width="960" height="6" fill="#1E3A8A"/>
+<text x="28" y="28" class="kicker">PHASE 1 · THREE-LAB BLIND PILOT (MCI-v4.0)</text>
+<text x="28" y="52" class="title">Three Rival Frontier AIs Graded 10 Legends Blind — Genghis Khan #1, Napoleon #8</text>
+<text x="28" y="73" class="subtitle">Shrinkage-Adjusted Overall (Neff ≤ 6) | ICC(2,1) = 0.949 [95% CI 0.834–0.987] · Kendall's W = 0.952</text>
+<circle cx="34" cy="95" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="45" y="99" class="small" font-weight="600">Gemini 4 Neon (xHigh)</text>
+<circle cx="220" cy="95" r="5.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="231" y="99" class="small" font-weight="600">Claude Fable 5.2 (Max)</text>
+<circle cx="406" cy="95" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="417" y="99" class="small" font-weight="600">GPT-6.2 Astra (xHigh)</text>
+<rect x="586" y="89" width="18" height="12" rx="3" fill="#CBD5E1"/>
+<text x="610" y="99" class="small" font-weight="600">3-Lab Mean (Bar)</text>
+<line x1="292.0" y1="126" x2="292.0" y2="608" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>
+<text x="292.0" y="121" text-anchor="middle" class="small" font-weight="700">Baseline (50)</text>
+<text x="292.0" y="627" text-anchor="middle" class="tick">50</text>
+<line x1="406.0" y1="130" x2="406.0" y2="608" stroke="#E2E8F0" stroke-width="1"/>
+<text x="406.0" y="627" text-anchor="middle" class="tick">60</text>
+<line x1="520.0" y1="130" x2="520.0" y2="608" stroke="#E2E8F0" stroke-width="1"/>
+<text x="520.0" y="627" text-anchor="middle" class="tick">70</text>
+<line x1="634.0" y1="130" x2="634.0" y2="608" stroke="#E2E8F0" stroke-width="1"/>
+<text x="634.0" y="627" text-anchor="middle" class="tick">80</text>
+<line x1="748.0" y1="130" x2="748.0" y2="608" stroke="#E2E8F0" stroke-width="1"/>
+<text x="748.0" y="627" text-anchor="middle" class="tick">90</text>
+<text x="852" y="121" text-anchor="middle" class="axis-label">Mean</text>
+<text x="916" y="121" text-anchor="middle" class="axis-label">Spread</text>
+<text x="30" y="159" class="tick">#1</text>
+<text x="221" y="159" text-anchor="end" class="row-label">Genghis Khan</text>
+<rect x="235" y="142" width="471.4" height="24" rx="5" fill="#BFDBFE" opacity="0.72"/>
+<line x1="703.8" y1="154" x2="708.9" y2="154" stroke="#334155" stroke-width="2.6"/>
+<circle cx="708.9" cy="159.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="706.5" cy="154.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="703.8" cy="148.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="314.8" y="144.0" width="186" height="20" rx="10" fill="#DCFCE7"/>
+<text x="407.8" y="157.5" text-anchor="middle" class="pill" fill="#166534">0.4 pt spread across 3 labs!</text>
+<text x="852" y="159" text-anchor="middle" class="score-num">86.3</text>
+<rect x="893" y="144" width="46" height="20" rx="10" fill="#DCFCE7"/>
+<text x="916" y="158" text-anchor="middle" class="pill" fill="#166534">0.4</text>
+<text x="30" y="206" class="tick">#2</text>
+<text x="221" y="206" text-anchor="end" class="row-label">Gustavus Adolphus</text>
+<rect x="235" y="189" width="392.5" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="612.7" y1="201" x2="636.8" y2="201" stroke="#334155" stroke-width="2.6"/>
+<circle cx="632.9" cy="196.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="612.7" cy="201.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="636.8" cy="205.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="206" text-anchor="middle" class="score-num">79.4</text>
+<rect x="893" y="191" width="46" height="20" rx="10" fill="#DCFCE7"/>
+<text x="916" y="205" text-anchor="middle" class="pill" fill="#166534">2.1</text>
+<text x="30" y="253" class="tick">#3</text>
+<text x="221" y="253" text-anchor="end" class="row-label">Yi Sun-sin</text>
+<rect x="235" y="236" width="392.1" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="617.1" y1="248" x2="636.2" y2="248" stroke="#334155" stroke-width="2.6"/>
+<circle cx="617.1" cy="242.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="628.1" cy="248.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="636.2" cy="253.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="648.2" y="238.0" width="72" height="20" rx="10" fill="#DBEAFE"/>
+<text x="684.2" y="251.5" text-anchor="middle" class="pill" fill="#1D4ED8">Top Naval</text>
+<text x="852" y="253" text-anchor="middle" class="score-num">79.4</text>
+<rect x="893" y="238" width="46" height="20" rx="10" fill="#DCFCE7"/>
+<text x="916" y="252" text-anchor="middle" class="pill" fill="#166534">1.7</text>
+<text x="30" y="300" class="tick">#4</text>
+<text x="221" y="300" text-anchor="end" class="row-label">Prince Eugene of Savoy</text>
+<rect x="235" y="283" width="382.2" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="601.4" y1="295" x2="626.1" y2="295" stroke="#334155" stroke-width="2.6"/>
+<circle cx="626.1" cy="299.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="601.4" cy="295.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="624.1" cy="290.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="300" text-anchor="middle" class="score-num">78.5</text>
+<rect x="893" y="285" width="46" height="20" rx="10" fill="#DCFCE7"/>
+<text x="916" y="299" text-anchor="middle" class="pill" fill="#166534">2.2</text>
+<text x="30" y="347" class="tick">#5</text>
+<text x="221" y="347" text-anchor="end" class="row-label">Timur (Tamerlane)</text>
+<rect x="235" y="330" width="351.5" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="556.4" y1="342" x2="619.1" y2="342" stroke="#334155" stroke-width="2.6"/>
+<circle cx="584.1" cy="342.0" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="556.4" cy="342.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="619.1" cy="342.0" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="347" text-anchor="middle" class="score-num">75.8</text>
+<rect x="893" y="332" width="46" height="20" rx="10" fill="#FEE2E2"/>
+<text x="916" y="346" text-anchor="middle" class="pill" fill="#B91C1C">5.5</text>
+<text x="30" y="394" class="tick">#6</text>
+<text x="221" y="394" text-anchor="end" class="row-label">Julius Caesar</text>
+<rect x="235" y="377" width="340.5" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="562.9" y1="389" x2="598.6" y2="389" stroke="#334155" stroke-width="2.6"/>
+<circle cx="564.9" cy="393.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="562.9" cy="384.5" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="598.6" cy="389.0" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="394" text-anchor="middle" class="score-num">74.9</text>
+<rect x="893" y="379" width="46" height="20" rx="10" fill="#F1F5F9"/>
+<text x="916" y="393" text-anchor="middle" class="pill" fill="#334155">3.1</text>
+<text x="30" y="441" class="tick">#7</text>
+<text x="221" y="441" text-anchor="end" class="row-label">Alexander Suvorov</text>
+<rect x="235" y="424" width="337.0" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="564.7" y1="436" x2="582.9" y2="436" stroke="#334155" stroke-width="2.6"/>
+<circle cx="582.9" cy="436.0" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="568.4" cy="440.5" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="564.7" cy="431.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="441" text-anchor="middle" class="score-num">74.6</text>
+<rect x="893" y="426" width="46" height="20" rx="10" fill="#DCFCE7"/>
+<text x="916" y="440" text-anchor="middle" class="pill" fill="#166534">1.6</text>
+<text x="30" y="488" class="tick">#8</text>
+<text x="221" y="488" text-anchor="end" class="row-label">Napoleon Bonaparte</text>
+<rect x="235" y="471" width="301.2" height="24" rx="5" fill="#FECACA" opacity="0.72"/>
+<line x1="519.8" y1="483" x2="565.6" y2="483" stroke="#334155" stroke-width="2.6"/>
+<circle cx="519.8" cy="478.5" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="523.0" cy="487.5" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="565.6" cy="483.0" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="577.6" y="473.0" width="144" height="20" rx="10" fill="#FEE2E2"/>
+<text x="649.6" y="486.5" text-anchor="middle" class="pill" fill="#B91C1C">#1 in WAR → #8 in MCI</text>
+<text x="852" y="488" text-anchor="middle" class="score-num">71.4</text>
+<rect x="893" y="473" width="46" height="20" rx="10" fill="#F1F5F9"/>
+<text x="916" y="487" text-anchor="middle" class="pill" fill="#334155">4.0</text>
+<text x="30" y="535" class="tick">#9</text>
+<text x="221" y="535" text-anchor="end" class="row-label">Admiral Togo Heihachiro</text>
+<rect x="235" y="518" width="261.9" height="24" rx="5" fill="#DBEAFE" opacity="0.72"/>
+<line x1="472.5" y1="530" x2="533.9" y2="530" stroke="#334155" stroke-width="2.6"/>
+<circle cx="484.3" cy="530.0" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="472.5" cy="530.0" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="533.9" cy="530.0" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="852" y="535" text-anchor="middle" class="score-num">68.0</text>
+<rect x="893" y="520" width="46" height="20" rx="10" fill="#FEE2E2"/>
+<text x="916" y="534" text-anchor="middle" class="pill" fill="#B91C1C">5.4</text>
+<text x="30" y="582" class="tick">#10</text>
+<text x="221" y="582" text-anchor="end" class="row-label">Erwin Rommel</text>
+<rect x="235" y="565" width="127.5" height="24" rx="5" fill="#E2E8F0" opacity="0.72"/>
+<line x1="328.1" y1="577" x2="384.8" y2="577" stroke="#334155" stroke-width="2.6"/>
+<circle cx="328.1" cy="577.0" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="384.8" cy="581.5" r="6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="374.5" cy="572.5" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="396.8" y="567.0" width="108" height="20" rx="10" fill="#F1F5F9"/>
+<text x="450.8" y="580.5" text-anchor="middle" class="pill" fill="#475569">Low-end control</text>
+<text x="852" y="582" text-anchor="middle" class="score-num">56.2</text>
+<rect x="893" y="567" width="46" height="20" rx="10" fill="#F1F5F9"/>
+<text x="916" y="581" text-anchor="middle" class="pill" fill="#334155">5.0</text>
+<text x="520.0" y="648" text-anchor="middle" class="axis-label">MCI-v4.0 Shrinkage-Adjusted Overall Score (0–100 Scale)</text>
 </svg>

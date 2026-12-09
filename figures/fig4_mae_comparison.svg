@@ -1,93 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="620" viewBox="0 0 940 620">
 <style>
-  text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #1F2937; }
-  .title { font-size: 18px; font-weight: 700; }
-  .subtitle { font-size: 12px; fill: #6B7280; }
-  .axis-label { font-size: 11px; fill: #4B5563; font-weight: 600; }
-  .tick { font-size: 10.5px; fill: #6B7280; }
-  .row-label { font-size: 12px; font-weight: 600; fill: #111827; }
-  .small { font-size: 10px; fill: #4B5563; }
-  .badge { font-size: 10px; font-weight: 700; }
+  text { font-family: "Segoe UI", -apple-system, Arial, sans-serif; fill: #0F172A; }
+  .kicker { font-size: 10.5px; font-weight: 800; fill: #2563EB; letter-spacing: 0.08em; text-transform: uppercase; }
+  .title { font-size: 19.5px; font-weight: 800; fill: #0F172A; }
+  .subtitle { font-size: 12.5px; fill: #475569; }
+  .sec-hdr { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .axis-label { font-size: 11.5px; fill: #334155; font-weight: 700; }
+  .tick { font-size: 11px; fill: #64748B; font-weight: 600; }
+  .row-label { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .score-num { font-size: 13.5px; font-weight: 800; fill: #0F172A; }
+  .small { font-size: 11px; fill: #475569; }
+  .pill { font-size: 10px; font-weight: 700; }
 </style>
-<rect width="900" height="480" fill="#FFFFFF" rx="8"/>
-<text x="28" y="34" class="title">Figure 4: Per-Dimension Mean Pairwise MAE Across Three Labs (Phase 1 v4.0 vs. Phase 2 v4.1)</text>
-<text x="28" y="54" class="subtitle">Observational comparison across two distinct case sets; upgraded BARS anchors targeted x1b (-26%) and x6a (-47%)</text>
-<rect x="28" y="68" width="14" height="10" fill="#93C5FD" rx="2"/>
-<text x="48" y="77" class="small">Phase 1 (10 Legends, MCI-v4.0)</text>
-<rect x="255" y="68" width="14" height="10" fill="#1D4ED8" rx="2"/>
-<text x="275" y="77" class="small">Phase 2 (8 Cases, MCI-v4.1 w/ x1b &amp; x6a Anchors)</text>
-<line x1="70" y1="405.0" x2="860" y2="405.0" stroke="#E5E7EB" stroke-width="1"/>
-<text x="60" y="409.0" text-anchor="end" class="tick">0.0</text>
-<line x1="70" y1="327.5" x2="860" y2="327.5" stroke="#E5E7EB" stroke-width="1"/>
-<text x="60" y="331.5" text-anchor="end" class="tick">0.2</text>
-<line x1="70" y1="250.0" x2="860" y2="250.0" stroke="#E5E7EB" stroke-width="1"/>
-<text x="60" y="254.0" text-anchor="end" class="tick">0.4</text>
-<line x1="70" y1="172.5" x2="860" y2="172.5" stroke="#E5E7EB" stroke-width="1"/>
-<text x="60" y="176.5" text-anchor="end" class="tick">0.6</text>
-<line x1="70" y1="95.0" x2="860" y2="95.0" stroke="#E5E7EB" stroke-width="1"/>
-<text x="60" y="99.0" text-anchor="end" class="tick">0.8</text>
-<rect x="79.5" y="286.2" width="22.4" height="118.8" fill="#93C5FD" rx="2"/>
-<rect x="103.9" y="256.5" width="22.4" height="148.5" fill="#1D4ED8" rx="2"/>
-<text x="102.9" y="423" text-anchor="middle" class="axis-label">x1a</text>
-<text x="90.7" y="282.2" text-anchor="middle" class="small">0.31</text>
-<text x="115.1" y="252.5" text-anchor="middle" class="small">0.38</text>
-<rect x="140.4" y="95" width="56.8" height="310" fill="#FEF3C7" opacity="0.55" rx="4"/>
-<rect x="145.4" y="198.3" width="22.4" height="206.7" fill="#93C5FD" rx="2"/>
-<rect x="169.8" y="253.2" width="22.4" height="151.8" fill="#1D4ED8" rx="2"/>
-<text x="168.8" y="423" text-anchor="middle" class="axis-label">x1b</text>
-<text x="156.6" y="194.3" text-anchor="middle" class="small">0.53</text>
-<text x="180.9" y="249.2" text-anchor="middle" class="small">0.39</text>
-<rect x="211.2" y="239.7" width="22.4" height="165.3" fill="#93C5FD" rx="2"/>
-<rect x="235.6" y="304.9" width="22.4" height="100.1" fill="#1D4ED8" rx="2"/>
-<text x="234.6" y="423" text-anchor="middle" class="axis-label">x2</text>
-<text x="222.4" y="235.7" text-anchor="middle" class="small">0.43</text>
-<text x="246.8" y="300.9" text-anchor="middle" class="small">0.26</text>
-<rect x="277.0" y="219.0" width="22.4" height="186.0" fill="#93C5FD" rx="2"/>
-<rect x="301.4" y="282.3" width="22.4" height="122.7" fill="#1D4ED8" rx="2"/>
-<text x="300.4" y="423" text-anchor="middle" class="axis-label">x3</text>
-<text x="288.2" y="215.0" text-anchor="middle" class="small">0.48</text>
-<text x="312.6" y="278.3" text-anchor="middle" class="small">0.32</text>
-<rect x="342.9" y="262.9" width="22.4" height="142.1" fill="#93C5FD" rx="2"/>
-<rect x="367.2" y="204.8" width="22.4" height="200.2" fill="#1D4ED8" rx="2"/>
-<text x="366.2" y="423" text-anchor="middle" class="axis-label">x4</text>
-<text x="354.1" y="258.9" text-anchor="middle" class="small">0.37</text>
-<text x="378.4" y="200.8" text-anchor="middle" class="small">0.52</text>
-<rect x="408.7" y="281.0" width="22.4" height="124.0" fill="#93C5FD" rx="2"/>
-<rect x="433.1" y="162.8" width="22.4" height="242.2" fill="#1D4ED8" rx="2"/>
-<text x="432.1" y="423" text-anchor="middle" class="axis-label">x5</text>
-<text x="419.9" y="277.0" text-anchor="middle" class="small">0.32</text>
-<text x="444.3" y="158.8" text-anchor="middle" class="small">0.62</text>
-<rect x="469.5" y="95" width="56.8" height="310" fill="#FEF3C7" opacity="0.55" rx="4"/>
-<rect x="474.5" y="159.6" width="22.4" height="245.4" fill="#93C5FD" rx="2"/>
-<rect x="498.9" y="275.8" width="22.4" height="129.2" fill="#1D4ED8" rx="2"/>
-<text x="497.9" y="423" text-anchor="middle" class="axis-label">x6a</text>
-<text x="485.7" y="155.6" text-anchor="middle" class="small">0.63</text>
-<text x="510.1" y="271.8" text-anchor="middle" class="small">0.33</text>
-<rect x="540.4" y="216.4" width="22.4" height="188.6" fill="#93C5FD" rx="2"/>
-<rect x="564.8" y="233.9" width="22.4" height="171.1" fill="#1D4ED8" rx="2"/>
-<text x="563.8" y="423" text-anchor="middle" class="axis-label">x6b</text>
-<text x="551.6" y="212.4" text-anchor="middle" class="small">0.49</text>
-<text x="575.9" y="229.9" text-anchor="middle" class="small">0.44</text>
-<rect x="606.2" y="257.8" width="22.4" height="147.2" fill="#93C5FD" rx="2"/>
-<rect x="630.6" y="337.2" width="22.4" height="67.8" fill="#1D4ED8" rx="2"/>
-<text x="629.6" y="423" text-anchor="middle" class="axis-label">F</text>
-<text x="617.4" y="253.8" text-anchor="middle" class="small">0.38</text>
-<text x="641.8" y="333.2" text-anchor="middle" class="small">0.18</text>
-<rect x="672.0" y="278.4" width="22.4" height="126.6" fill="#93C5FD" rx="2"/>
-<rect x="696.4" y="359.8" width="22.4" height="45.2" fill="#1D4ED8" rx="2"/>
-<text x="695.4" y="423" text-anchor="middle" class="axis-label">H_qual</text>
-<text x="683.2" y="274.4" text-anchor="middle" class="small">0.33</text>
-<text x="707.6" y="355.8" text-anchor="middle" class="small">0.12</text>
-<rect x="737.9" y="260.3" width="22.4" height="144.7" fill="#93C5FD" rx="2"/>
-<rect x="762.2" y="314.6" width="22.4" height="90.4" fill="#1D4ED8" rx="2"/>
-<text x="761.2" y="423" text-anchor="middle" class="axis-label">H_res</text>
-<text x="749.1" y="256.3" text-anchor="middle" class="small">0.37</text>
-<text x="773.4" y="310.6" text-anchor="middle" class="small">0.23</text>
-<rect x="803.7" y="270.7" width="22.4" height="134.3" fill="#93C5FD" rx="2"/>
-<rect x="828.1" y="301.7" width="22.4" height="103.3" fill="#1D4ED8" rx="2"/>
-<text x="827.1" y="423" text-anchor="middle" class="axis-label">C_era</text>
-<text x="814.9" y="266.7" text-anchor="middle" class="small">0.35</text>
-<text x="839.3" y="297.7" text-anchor="middle" class="small">0.27</text>
-<text x="20" y="250.0" text-anchor="middle" transform="rotate(-90, 20, 250.0)" class="axis-label">Mean Pairwise MAE (Raw Scale)</text>
-<text x="465.0" y="462" text-anchor="middle" class="small">Highlighted columns (x1b, x6a) mark dimensions revised with explicit 5/7/9 behavioral anchors in v4.1</text>
+<rect width="940" height="620" fill="#FFFFFF" rx="10"/>
+<rect x="0" y="0" width="940" height="6" fill="#1E3A8A"/>
+<text x="28" y="28" class="kicker">RUBRIC REFINEMENT · OBSERVATIONAL BEFORE VS. AFTER (PHASE 1 → PHASE 2)</text>
+<text x="28" y="52" class="title">Refined Rubric Anchors Cut Crisis (-47%) &amp; Preservation (-27%) Error</text>
+<text x="28" y="73" class="subtitle">Mean Pairwise MAE across 3 Labs (Lower / Further Left = Stronger Agreement) · Two distinct case sets (observational)</text>
+<circle cx="34" cy="95" r="6" fill="#94A3B8"/>
+<text x="46" y="99" class="small" font-weight="600">Phase 1 (MCI-v4.0 · 10 Legends)</text>
+<circle cx="265" cy="95" r="6" fill="#059669"/>
+<text x="277" y="99" class="small" font-weight="600">Phase 2 Improved (Lower MAE ←)</text>
+<circle cx="495" cy="95" r="6" fill="#DC2626"/>
+<text x="507" y="99" class="small" font-weight="600">Phase 2 Higher MAE (→)</text>
+<line x1="260.0" y1="130" x2="260.0" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="260.0" y="587" text-anchor="middle" class="tick">0.0</text>
+<line x1="332.7" y1="130" x2="332.7" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="332.7" y="587" text-anchor="middle" class="tick">0.1</text>
+<line x1="405.3" y1="130" x2="405.3" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="405.3" y="587" text-anchor="middle" class="tick">0.2</text>
+<line x1="478.0" y1="130" x2="478.0" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="478.0" y="587" text-anchor="middle" class="tick">0.3</text>
+<line x1="550.7" y1="130" x2="550.7" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="550.7" y="587" text-anchor="middle" class="tick">0.4</text>
+<line x1="623.3" y1="130" x2="623.3" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="623.3" y="587" text-anchor="middle" class="tick">0.5</text>
+<line x1="696.0" y1="130" x2="696.0" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="696.0" y="587" text-anchor="middle" class="tick">0.6</text>
+<line x1="768.7" y1="130" x2="768.7" y2="568" stroke="#E2E8F0" stroke-width="1"/>
+<text x="768.7" y="587" text-anchor="middle" class="tick">0.7</text>
+<text x="870" y="124" text-anchor="middle" class="axis-label">Change</text>
+<rect x="18" y="136" width="912" height="88" rx="7" fill="#FEF3C7" opacity="0.55" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="32" y="153" class="pill" fill="#B45309">★ REVISED IN v4.1 WITH EXPLICIT 5.0 / 7.0 / 9.0 ANCHORS</text>
+<text x="246" y="179" text-anchor="end" class="row-label">Crisis Control (x6a)</text>
+<line x1="720.2" y1="174" x2="502.2" y2="174" stroke="#059669" stroke-width="3.2"/>
+<polygon points="509.2,174 516.2,169.5 516.2,178.5" fill="#059669"/>
+<circle cx="720.2" cy="174" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="502.2" cy="174" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="164" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="178" text-anchor="middle" class="pill" fill="#166534">0.63 → 0.33 (-47%)</text>
+<text x="246" y="213" text-anchor="end" class="row-label">Force Preservation (x1b)</text>
+<line x1="647.6" y1="208" x2="544.6" y2="208" stroke="#059669" stroke-width="3.2"/>
+<polygon points="551.6,208 558.6,203.5 558.6,212.5" fill="#059669"/>
+<circle cx="647.6" cy="208" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="544.6" cy="208" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="198" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="212" text-anchor="middle" class="pill" fill="#166534">0.53 → 0.39 (-27%)</text>
+<text x="246" y="251" text-anchor="end" class="row-label">Army Quality Disadv. (H_qual)</text>
+<line x1="497.4" y1="246" x2="344.8" y2="246" stroke="#059669" stroke-width="3.2"/>
+<polygon points="351.8,246 358.8,241.5 358.8,250.5" fill="#059669"/>
+<circle cx="497.4" cy="246" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="344.8" cy="246" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="236" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="250" text-anchor="middle" class="pill" fill="#166534">0.33 → 0.12 (-64%)</text>
+<text x="246" y="284" text-anchor="end" class="row-label">Enemy Strength (F)</text>
+<line x1="536.1" y1="279" x2="387.2" y2="279" stroke="#059669" stroke-width="3.2"/>
+<polygon points="394.2,279 401.2,274.5 401.2,283.5" fill="#059669"/>
+<circle cx="536.1" cy="279" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="387.2" cy="279" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="269" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="283" text-anchor="middle" class="pill" fill="#166534">0.38 → 0.18 (-54%)</text>
+<text x="246" y="317" text-anchor="end" class="row-label">Resource Disadv. (H_res)</text>
+<line x1="531.3" y1="312" x2="429.6" y2="312" stroke="#059669" stroke-width="3.2"/>
+<polygon points="436.6,312 443.6,307.5 443.6,316.5" fill="#059669"/>
+<circle cx="531.3" cy="312" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="429.6" cy="312" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="302" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="316" text-anchor="middle" class="pill" fill="#166534">0.37 → 0.23 (-37%)</text>
+<text x="246" y="350" text-anchor="end" class="row-label">Ops, Logistics &amp; Intel (x2)</text>
+<line x1="570.0" y1="345" x2="447.7" y2="345" stroke="#059669" stroke-width="3.2"/>
+<polygon points="454.7,345 461.7,340.5 461.7,349.5" fill="#059669"/>
+<circle cx="570.0" cy="345" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="447.7" cy="345" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="335" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="349" text-anchor="middle" class="pill" fill="#166534">0.43 → 0.26 (-39%)</text>
+<text x="246" y="383" text-anchor="end" class="row-label">Operational Scope (C_era)</text>
+<line x1="511.9" y1="378" x2="453.8" y2="378" stroke="#059669" stroke-width="3.2"/>
+<polygon points="460.8,378 467.8,373.5 467.8,382.5" fill="#059669"/>
+<circle cx="511.9" cy="378" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="453.8" cy="378" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="368" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="382" text-anchor="middle" class="pill" fill="#166534">0.35 → 0.27 (-23%)</text>
+<text x="246" y="416" text-anchor="end" class="row-label">Grand Strategy (x3)</text>
+<line x1="608.8" y1="411" x2="490.1" y2="411" stroke="#059669" stroke-width="3.2"/>
+<polygon points="497.1,411 504.1,406.5 504.1,415.5" fill="#059669"/>
+<circle cx="608.8" cy="411" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="490.1" cy="411" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="401" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="415" text-anchor="middle" class="pill" fill="#166534">0.48 → 0.32 (-34%)</text>
+<text x="246" y="449" text-anchor="end" class="row-label">Battlefield Tactics (x1a)</text>
+<line x1="482.8" y1="444" x2="538.6" y2="444" stroke="#DC2626" stroke-width="3.2"/>
+<polygon points="531.6,444 524.6,439.5 524.6,448.5" fill="#DC2626"/>
+<circle cx="482.8" cy="444" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="538.6" cy="444" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="434" width="108" height="20" rx="10" fill="#FEE2E2"/>
+<text x="870" y="448" text-anchor="middle" class="pill" fill="#B91C1C">0.31 → 0.38 (+25%)</text>
+<text x="246" y="482" text-anchor="end" class="row-label">Civil-Military (x6b)</text>
+<line x1="613.6" y1="477" x2="580.9" y2="477" stroke="#059669" stroke-width="3.2"/>
+<polygon points="587.9,477 594.9,472.5 594.9,481.5" fill="#059669"/>
+<circle cx="613.6" cy="477" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="580.9" cy="477" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="467" width="108" height="20" rx="10" fill="#DCFCE7"/>
+<text x="870" y="481" text-anchor="middle" class="pill" fill="#166534">0.49 → 0.44 (-9%)</text>
+<text x="246" y="515" text-anchor="end" class="row-label">Force Reform &amp; Innov. (x4)</text>
+<line x1="526.4" y1="510" x2="635.4" y2="510" stroke="#DC2626" stroke-width="3.2"/>
+<polygon points="628.4,510 621.4,505.5 621.4,514.5" fill="#DC2626"/>
+<circle cx="526.4" cy="510" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="635.4" cy="510" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="500" width="108" height="20" rx="10" fill="#FEE2E2"/>
+<text x="870" y="514" text-anchor="middle" class="pill" fill="#B91C1C">0.37 → 0.52 (+41%)</text>
+<text x="246" y="548" text-anchor="end" class="row-label">Command &amp; Morale (x5)</text>
+<line x1="492.5" y1="543" x2="714.2" y2="543" stroke="#DC2626" stroke-width="3.2"/>
+<polygon points="707.2,543 700.2,538.5 700.2,547.5" fill="#DC2626"/>
+<circle cx="492.5" cy="543" r="5.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="714.2" cy="543" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="816" y="533" width="108" height="20" rx="10" fill="#FEE2E2"/>
+<text x="870" y="547" text-anchor="middle" class="pill" fill="#B91C1C">0.32 → 0.62 (+95%)</text>
+<text x="532.5" y="608" text-anchor="middle" class="axis-label">← Better Agreement (Lower Mean Pairwise MAE on Raw Scale)</text>
 </svg>

@@ -221,7 +221,7 @@ This decomposition reveals two actionable improvements for future versions (`v4.
 
 ### 4.4 Per-Dimension Agreement Comparison & OECD Sensitivity Analysis
 
-Across the two phases, mean pairwise MAE on the two targeted dimensions declined from `0.533` to `0.392` (`x1b`, −26%) and from `0.633` to `0.333` (`x6a`, −47%), while all 12 scored dimensions in Phase 2 remained within `0.117–0.625` MAE. Because Phase 1 and Phase 2 used distinct case sets (including 4 structured synthetic dossiers in Phase 2), this decline is reported as an **observational comparison** rather than causal proof of the anchors alone.
+Across the two phases, mean pairwise MAE on the two targeted dimensions declined from `0.533` to `0.392` (`x1b`, −27%) and from `0.633` to `0.333` (`x6a`, −47%), while all 12 scored dimensions in Phase 2 remained within `0.117–0.625` MAE. Because Phase 1 and Phase 2 used distinct case sets (including 4 structured synthetic dossiers in Phase 2), this decline is reported as an **observational comparison** rather than causal proof of the anchors alone.
 
 ![Figure 4: Per-Dimension Mean Pairwise MAE Comparison](figures/fig4_mae_comparison.png)
 
