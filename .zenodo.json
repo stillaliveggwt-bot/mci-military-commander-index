@@ -1,0 +1,23 @@
+{
+  "title": "Beyond Military WAR: Design and Three-Lab Blind Inter-Rater Validation of the Military Commander Index (MCI-v4.1)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Still"
+    }
+  ],
+  "description": "Methods preprint introducing the Military Commander Index (MCI-v4.1), a formative 100-point composite rating framework for historical military commanders combining Behaviorally Anchored Rating Scales (BARS), weighted geometric aggregation, bounded multiplicative context adjustment, and explicit separation of Observed Performance from Shrinkage-Adjusted Overall scores. Includes zero-dependency Python reproduction scripts (reproduce_all.py), raw 3-frontier-LLM blind datasets (Gemini 4 Neon Extra High, Claude Fable 5.2 Max, GPT-6.2 Astra Extra High), pre-registered Phase 2 validation (5/5 hypotheses passed; ICC(2,1) = 0.980, ICC(2,3) = 0.993), exact George B. McClellan log-decomposition, OECD/JRC sensitivity analysis, and the typeset 11-page PDF manuscript.",
+  "keywords": [
+    "Military History",
+    "Quantitative History",
+    "Composite Indicators",
+    "Psychometrics",
+    "Inter-Rater Reliability",
+    "Intraclass Correlation",
+    "LLM-as-a-Judge",
+    "Pre-Registered Validation"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}
