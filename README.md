@@ -25,8 +25,9 @@ A formative, behaviorally anchored 100-point composite rating index for historic
 mci-military-commander-index/
 ├── MCI_v4.1_Methods_Preprint.pdf    # Typeset publication-ready PDF with all 4 embedded figures
 ├── MCI_v4.1_Methods_Preprint.md     # Full academic English Methods Preprint manuscript
-├── SUMMARY_TH.md                    # Executive summary in Thai + publishing guide
+├── SUMMARY_TH.md                    # Executive summary in Thai
 ├── reproduce_all.py                 # Single zero-dependency script reproducing ALL tables & SVGs
+├── extra_checks.py                  # Two post-publication checks on the Phase 1 ranking (not in the preprint)
 ├── data/
 │   ├── phase1_raw.json              # Raw 3-lab inputs for Phase 1 (10 commanders)
 │   └── phase2_raw.json              # Raw 3-lab inputs for Phase 2 (8 cases)
@@ -59,12 +60,26 @@ This single script recomputes all tables, exact analytical 95% ICC confidence in
 
 ---
 
-## Publishing on GitHub + Zenodo (Free Official DOI)
+## Extra Checks (Added After Publication)
 
-1. Push this directory to a public GitHub repository (e.g., `mci-military-commander-index`).
-2. Sign in to [Zenodo](https://zenodo.org) with your GitHub account, enable the repository under **GitHub Settings**, and create a GitHub **Release** (e.g., `v4.1.0-preprint`).
-3. Zenodo automatically archives the release and mints a permanent citable **DOI** within minutes.
-4. Optionally cross-post `MCI_v4.1_Methods_Preprint.md` (exported as PDF) to [OSF Preprints](https://osf.io/preprints) or [SSRN](https://www.ssrn.com).
+Added on 24 December 2026. These are **not part of the preprint or the Zenodo archive**, and they were chosen after the Phase 1 results were known, so read them as exploration rather than as a test of the index. They use the published Phase 1 data unchanged:
+
+```bash
+python extra_checks.py
+```
+
+**1. Does one category decide Napoleon's place?** No. Dropping any one of the six categories leaves him 8th of 10 on Overall every time (8th or 9th on Observed Performance).
+
+**2. What if only battlefield skill (`x1a`), campaigns (`x2`) and innovation (`x4`) count?** He moves up to between 2nd and 4th, depending on how the three are weighted and whether the context adjustment is kept:
+
+| Weights | With context | Without context |
+| :--- | :---: | :---: |
+| Equal | 2nd | 3rd |
+| Same as v4.1 | 3rd | 4th |
+
+Genghis Khan is 1st in all four versions. Places 2 to 5 are within about 4 points of each other, so their order should not be read as settled.
+
+---
 
 ## Suggested Citation
 
